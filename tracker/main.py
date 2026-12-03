@@ -290,6 +290,66 @@ def run_rules(tf: str, items: list[dict]) -> list[dict]:
     return hits
 
 
+# ---------- your own drawings (synced from the website through a public GitHub Gist)
+DRAW_DESC = "Investing drawings (sketchish)"
+
+
+def drawings() -> dict:
+    """{slug: [drawing, ...]} from the gist the website saves to. Empty if none yet or GitHub is unreachable."""
+    import requests
+    owner = os.environ.get("GITHUB_REPOSITORY", "sketchish/Investing").split("/")[0]
+    hdr = {"Accept": "application/vnd.github+json"}
+    try:
+        gists = requests.get(f"https://api.github.com/users/{owner}/gists?per_page=100", headers=hdr, timeout=20).json()
+        g = next((x for x in gists if isinstance(x, dict) and x.get("description") == DRAW_DESC), None)
+        if not g:
+            return {}
+        f = requests.get(f"https://api.github.com/gists/{g['id']}", headers=hdr, timeout=20).json()["files"]["drawings.json"]
+        text = requests.get(f["raw_url"], timeout=20).text if f.get("truncated") else f["content"]
+        return json.loads(text).get("drawings", {}) or {}
+    except Exception as e:  # noqa: BLE001 - drawings must never break the daily run
+        print(f"drawings unavailable: {e}")
+        return {}
+
+
+def alert_lines(dr: dict) -> dict:
+    """slug -> horizontal lines / rays that have the bell on."""
+    out = {}
+    for s, lst in dr.items():
+        lines = [d for d in lst or [] if d.get("type") in ("hline", "hray") and d.get("alert", True) is not False]
+        if lines:
+            out[s] = lines
+    return out
+
+
+def line_hits(dr: dict, band_pct: float = 1.0) -> list[dict]:
+    """Email when price comes within band_pct of a line you drew (first day only)."""
+    by_slug = {fetch.slug(it["name"]): it for it in all_items()}
+    hits = []
+    for s, lines in alert_lines(dr).items():
+        it = by_slug.get(s)
+        df = candles(it["name"]) if it else None
+        if df is None or len(df) < 2:
+            continue
+        last, prev = df.iloc[-1], df.iloc[-2]
+        day = last["date"].strftime("%Y-%m-%d")
+        for ln in lines:
+            L = float(ln["p1"]["p"])
+            if ln["type"] == "hray" and ln["p1"]["t"] > day:
+                continue
+            near = lambda r: float(r["low"]) <= L * (1 + band_pct / 100) and float(r["high"]) >= L * (1 - band_pct / 100)
+            fresh = ln.get("created", "") >= prev["date"].strftime("%Y-%m-%d")
+            if near(last) and (not near(prev) or fresh):
+                side = "from above" if float(prev["close"]) > L else "from below"
+                hits.append({"rule": f"✏️ Your line: price came within {band_pct:g}% of a line you drew",
+                             "index": it["name"], "date": last["date"].strftime("%d %b %Y"),
+                             "close": round(float(last["close"]), 2), "source": source_of(it["name"]), "etf": it.get("etf"),
+                             "detail": f"your {'horizontal line' if ln['type'] == 'hline' else 'ray'} at {L:,.2f} "
+                                       f"(drawn {ln.get('created', '?')}), reached {side}; today low {float(last['low']):,.2f} "
+                                       f"high {float(last['high']):,.2f}"})
+    return hits
+
+
 def otr_cfg() -> dict:
     return watch().get("otr") or {}
 
@@ -488,9 +548,13 @@ def site_link() -> str:
 # ------------------------------------------------------------------ modes
 def mode_daily():
     items = cfg("daily.yaml")
-    res = fetch.run(items)
+    dr = drawings()
+    names = {it["name"] for it in items}
+    extra = [it for it in all_items()                   # sectors you drew alert lines on, even if monthly-only
+             if fetch.slug(it["name"]) in alert_lines(dr) and it["name"] not in names]
+    res = fetch.run(items + extra)
     build_site()
-    hits = run_rules("daily", items) + otr_hits(items) + plt_hits(items)
+    hits = run_rules("daily", items) + otr_hits(items) + plt_hits(items) + line_hits(dr)
     failed = [r for r in res if r.error and not r.last]
     today = datetime.now(IST).strftime("%d %b %Y")
     md = f"## Daily sector alerts — {today}\n\n{hits_markdown(hits)}\n\nCharts: {site_link()}\n"

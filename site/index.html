@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Investing — Sector Tracker</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="draw.js" defer></script>
 <style>
   :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e8ee; --muted:#8b93a7; --up:#22a06b; --down:#e5484d; --accent:#4c8dff; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -63,6 +64,13 @@
   #legend b { font-size:14px; }
   .rsiLbl { position:absolute; left:8px; z-index:3; font-size:11px; color:var(--muted); pointer-events:none; }
   select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 8px; font:inherit; font-size:14px; max-width:100%; }
+  #drawBar { display:flex; gap:4px; align-items:center; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none; }
+  #drawBar button { flex:0 0 auto; width:38px; height:36px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--text); display:grid; place-items:center; cursor:pointer; padding:0; }
+  #drawBar button svg { width:20px; height:20px; }
+  #drawBar button.on { background:#2b3a5c; border-color:#4c8dff; color:#fff; }
+  #drawBar .dsep { flex:0 0 1px; height:24px; background:var(--line); margin:0 4px; }
+  #drawBar .dsync { width:auto; padding:0 10px; gap:6px; display:flex; font-size:12px; color:var(--muted); }
+  #drawHint { min-height:16px; font-size:12px; color:#f5d90a; margin:0 0 4px; }
   .hint { background:var(--panel); border:1px dashed var(--line); border-radius:12px; padding:12px; color:var(--muted); font-size:13px; }
 </style>
 </head>
@@ -105,12 +113,14 @@
   </section>
 
   <section class="view" id="v-chart">
+    <div id="drawBar"></div>
+    <div id="drawHint"></div>
     <div id="chartWrap">
       <div id="legend"></div>
       <div id="priceBox"></div>
       <div style="position:relative"><span class="rsiLbl" id="rsiLbl" style="top:4px"></span><div id="rsiBox"></div></div>
     </div>
-    <p class="muted">Hollow candle = closed above its open, filled = closed below its open. Green/red = higher/lower than the previous close. Dashed lines = OTR levels (old weekly 5 EMA tops): green = untested, orange = tested in the last year, red = tested and broken.</p>
+    <p class="muted">Hollow candle = closed above its open, filled = closed below its open. Green/red = higher/lower than the previous close. Drawing: pick a tool above the chart, tap the chart to place it (trend line and Fib need two taps). Tap a drawing to select it, then delete it or switch its alert. Horizontal lines and rays with 🔔 email you when price comes within 1%. ☁ = sync between phone and laptop. Dashed lines = OTR levels (old weekly 5 EMA tops): green = untested, orange = tested in the last year, red = tested and broken.</p>
   </section>
 </main>
 
@@ -163,6 +173,7 @@ function buildMain(){
   let lock=false; const sync=(a,b)=>a.timeScale().subscribeVisibleLogicalRangeChange(r=>{ if(lock||!r) return; lock=true; b.timeScale().setVisibleLogicalRange(r); lock=false; });
   sync(pc,rc); sync(rc,pc);
   main = { pc, rc, cs, rs, mas:[] };
+  if(window.DR) DR.attach();
   let mirror=false;
   const onMove=(src,dst,dstSeries,dstVal)=>src.subscribeCrosshairMove(p=>{
     if(mirror) return;
@@ -198,6 +209,7 @@ async function drawMain(){
   main.maVals=(S.settings.moving_averages[S.tf]||[]).map(m=>((m.type||'SMA').toUpperCase()==='EMA'?ema(closes,m.length):sma(closes,m.length)));
   legendAt(n-1);
   $('#pick').value = S.cur;
+  if(window.DR) DR.onChart();
 }
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function niceDate(s){ const [y,m,d]=s.split('-').map(Number); const dt=new Date(y,m-1,d);

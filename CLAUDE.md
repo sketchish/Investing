@@ -32,6 +32,12 @@ and "Decision log" sections, then commit and push.
 5. Phone-first website (`site/index.html`): tabs Today / Rotation / Watchlist / Chart.
 6. **Trigger 1 — OTR (Old Top Retest)** — live. His priority trigger.
 7. **Trigger 2 — PLT (Previous Low Test)** — live (15 Nov 2026).
+9. **Drawing tools** on the Chart tab (3 Dec 2026): trend line, horizontal line, horizontal ray, vertical line, Fib
+   retracement, magnet. Code in `site/draw.js` (a Lightweight Charts series primitive; taps read from pointer events
+   because the library drops quick taps). Drawings are stored per index (shared by D/W/M) in a **public GitHub Gist**
+   "Investing drawings (sketchish)" → `drawings.json` `{drawings:{slug:[...]}, watchlist}`. Each device needs a classic
+   GitHub token with only the `gist` scope, pasted via the ☁ button (kept in that browser's localStorage).
+   Horizontal lines/rays with 🔔 → daily run emails when price comes within 1% (`line_hits` in `main.py`).
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 
@@ -103,8 +109,15 @@ Second chance if the OTR bottom was missed.
   Don't hand-dispatch while a scheduled run may still come (duplicate emails). Option if delays bother him:
   a backup timer that dispatches at a fixed time.
 
+## Where we left off (3 Dec 2026)
+
+- Schedule works (14+ automatic runs) but GitHub often starts it hours late; he hasn't asked for a backup timer.
+- Built drawing tools (he chose: lines + Fib, sync phone+laptop, email alerts on his horizontal lines).
+- He asked for the **watchlist** next.
+
 ## Open / next
 
+- [ ] **Watchlist** — he asked for it next (3 Dec). Can reuse the gist (`watchlist` key) for phone+laptop sync.
 - [ ] **Trigger 3** — he will teach it next.
 - [ ] Offered, not answered: move every sector that appears on OTR/PLT lists (Hospitals, NBFC, Insurance, Capital Goods,
       AI Catalysts, FS 25/50, Midsmall Consumption, Non-Cyclical Consumer, Nifty100 Liquid 15) into the daily list so they get emails.
@@ -116,4 +129,5 @@ Second chance if the OTR bottom was missed.
 
 - 14 Nov 2026 — OTR adopted as trigger 1; Today screen organised by trigger.
 - 17 Nov 2026 — schedule re-registered after it never fired; workflow then edited from Chirag's own GitHub account.
+- 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
 - 15 Nov 2026 — PLT adopted as trigger 2 (option b previous low; price test = strong, EMA test = caution); full names shown with short names; bigger cards.
