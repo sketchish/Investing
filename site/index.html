@@ -57,15 +57,25 @@
   .tile .n { padding-right:26px; }
   #watchBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
   #watchBtn.on { color:#f5d90a; border-color:#f5d90a66; }
-  #etfBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  #etfBtn { margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
   #etfBtn b { color:#4ade80; }
-  .backup { background:none; border:0; color:#4c8dff; font:inherit; font-size:14px; cursor:pointer; padding:8px 0; }
   .mini { position:relative; }
   .mini .hd .star { position:static; padding:0 0 0 8px; }
   .mini .lvl { font-size:12px; color:var(--muted); margin:2px 0 4px; }
   .ideas { margin-top:18px; }
-  #etfBox h2 { margin:16px 0 4px; }
-  .etfs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin-top:8px; }
+  #chartCtl { flex-wrap:nowrap; }
+  #pickBtn { min-width:0; flex:0 1 auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  #watchBtn, #etfBtn, #tfSeg { flex:0 0 auto; }
+  @media (max-width:560px){ #watchBtn .lbl { display:none; } #watchBtn, #etfBtn { padding:7px 10px; } }
+  #etfShade { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:40; opacity:0; pointer-events:none; transition:opacity .2s; }
+  #etfShade.on { opacity:1; pointer-events:auto; }
+  #etfPanel { position:fixed; top:0; right:0; bottom:0; width:min(380px,92vw); background:#0e1117; border-left:1px solid var(--line); z-index:41;
+    transform:translateX(100%); transition:transform .22s ease; display:flex; flex-direction:column; padding:calc(12px + env(safe-area-inset-top)) 14px 14px; }
+  #etfPanel.on { transform:none; }
+  #etfPanel .ph { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:17px; }
+  #etfPanel .x { background:none; border:0; color:var(--text); font-size:20px; cursor:pointer; padding:4px 8px; }
+  #etfBox { overflow-y:auto; flex:1; }
+  .etfs { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
   .etf { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; }
   .etf.best { border-color:#22a06b; }
   .etf .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
@@ -125,10 +135,11 @@
   </div>
   <div class="row" id="chartCtl" style="margin-top:8px;display:none">
     <select id="pick" aria-label="Choose index" style="display:none"></select>
-    <button id="pickBtn" aria-label="Choose sector"><span id="pickName">Choose sector</span> <span style="opacity:.6">🔍</span></button>
-    <button id="watchBtn" title="Add to / remove from your watchlist">☆ Watch</button>
-    <button id="etfBtn" title="ETFs that track this index">ETFs</button>
+    <button id="pickBtn" aria-label="Choose sector"><span style="opacity:.6">🔍</span> <span id="pickName">Choose sector</span></button>
+    <button id="watchBtn" title="Add to / remove from your watchlist">☆<span class="lbl"> Watch</span></button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
+  
+    <button id="etfBtn" title="ETFs that track this index">ETFs</button>
   </div>
   <div id="chartTools" style="display:none;margin-top:8px"><div id="drawBar"></div><div id="drawHint"></div></div>
 </header>
@@ -164,11 +175,15 @@
       <div id="priceBox"></div>
       <div style="position:relative"><span class="rsiLbl" id="rsiLbl" style="top:4px"></span><div id="rsiBox"></div></div>
     </div>
-    <div id="etfBox"></div>
     <p class="muted">Hollow candle = closed above its open, filled = closed below its open. Green/red = higher/lower than the previous close. Drawing: pick a tool above the chart, tap the chart to place it (trend line and Fib need two taps). Tap a drawing to select it, then delete it or switch its alert. Horizontal lines and rays with 🔔 email you when price comes within 1%. ☁ = sync between phone and laptop. Dashed lines = OTR levels (old weekly 5 EMA tops): green = untested, orange = tested in the last year, red = tested and broken.</p>
   </section>
 </main>
 
+<div id="etfShade"></div>
+<aside id="etfPanel" role="dialog" aria-label="ETFs for this index">
+  <div class="ph"><b id="etfTitle">ETFs</b><button class="x" id="etfX" aria-label="Close">✕</button></div>
+  <div id="etfBox"></div>
+</aside>
 <div id="finder" role="dialog" aria-label="Find a sector">
   <div class="top"><input id="findIn" type="search" placeholder="Search sectors, e.g. bank, pharma, IT, gold" autocomplete="off"><button class="x" id="findX">Close</button></div>
   <div class="res" id="findRes"></div>
@@ -386,19 +401,22 @@ async function drawEtfs(){
   if(!ETFS){ try{ ETFS=await (await fetch('etfs.json')).json(); }catch(e){ ETFS={etfs:{}}; } }
   const list=(ETFS.etfs[S.cur]||[]).slice(0,3), r=S.list.find(x=>x.slug===S.cur);
   $('#etfBtn').innerHTML = list.length ? `ETFs <b>${list.length}</b>` : 'ETFs';
-  if(!list.length){ box.innerHTML=`<h2 id="etfHead">ETFs</h2><p class="muted">No ETF tracks ${r?r.name:'this index'} yet, so it can't be bought as one fund.</p>`; return; }
+  if(!list.length){ $('#etfTitle').textContent='ETFs'; box.innerHTML=`<p class="muted">No ETF tracks ${r?r.name:'this index'} yet, so it can't be bought as one fund.</p>`; return; }
   const n=v=>v==null?'–':v.toLocaleString('en-IN',{maximumFractionDigits:2});
-  box.innerHTML = `<h2 id="etfHead">ETFs to buy ${r?r.name:''}</h2><p class="muted" style="margin:0">Up to 3, liquid first, then cheapest. Figures as of ${ETFS.as_of}; check the fund's factsheet before buying.</p><div class="etfs">`+
+  $('#etfTitle').textContent = `ETFs to buy ${r?r.name:''}`;
+  box.innerHTML = `<p class="muted" style="margin:4px 0 0">Up to 3, liquid first, then cheapest. Figures as of ${ETFS.as_of}; check the fund's factsheet before buying.</p><div class="etfs">`+
     list.map((e,i)=>`<div class="etf${i===0?' best':''}"><div class="top"><span class="sym">${e.symbol}</span><span class="rk">${i===0?'#1 pick':'#'+(i+1)}</span></div>
       <div class="nm">${e.name}</div>
       <div class="facts"><span><b>${n(e.expense)}%</b>Expense / yr</span><span><b>₹${n(e.aum)} Cr</b>Fund size</span><span><b>₹${n(e.traded)} Cr</b>Traded / day</span></div>
       ${e.note?`<div class="warn">⚠ ${e.note}</div>`:''}
-      <div class="links"><a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">TradingView ↗</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">NSE ↗</a></div></div>`).join('')+`</div><button class="backup" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to the chart</button>`;
+      <div class="links"><a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">TradingView ↗</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">NSE ↗</a></div></div>`).join('')+`</div>`;
 }
 
-$('#etfBtn').addEventListener('click', ()=>{ const h=$('#etfHead'); if(!h) return;
-  const top=h.getBoundingClientRect().top + window.scrollY - $('header').offsetHeight - 8;
-  window.scrollTo({top, behavior:'smooth'}); });
+function etfPanel(on){ $('#etfPanel').classList.toggle('on',on); $('#etfShade').classList.toggle('on',on); }
+$('#etfBtn').addEventListener('click', ()=>etfPanel(!$('#etfPanel').classList.contains('on')));
+$('#etfX').addEventListener('click', ()=>etfPanel(false));
+$('#etfShade').addEventListener('click', ()=>etfPanel(false));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') etfPanel(false); });
 
 // ---------- sector search
 function grpOf(r){ return r.benchmark ? 'Benchmark' : (window.DR && DR.isWatched(r.slug)) ? 'Your watchlist' : r.daily_tracked ? 'Tracked daily' : 'Monthly only'; }
@@ -424,7 +442,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='/' && !$('#finder').classL
 
 function refreshStars(){
   document.querySelectorAll('[data-star]').forEach(s=>{ const on=DR.isWatched(s.dataset.star); s.classList.toggle('on',on); s.textContent=on?'★':'☆'; });
-  const b=$('#watchBtn'); if(b && S.cur){ const on=DR.isWatched(S.cur); b.classList.toggle('on',on); b.textContent = on?'★ Watching':'☆ Watch'; }
+  const b=$('#watchBtn'); if(b && S.cur){ const on=DR.isWatched(S.cur); b.classList.toggle('on',on); b.innerHTML = on?'★<span class="lbl"> Watching</span>':'☆<span class="lbl"> Watch</span>'; }
 }
 window.addEventListener('watch-changed', ()=>{ refreshStars(); if($('#finder').classList.contains('on')) renderFind(); if(S.view==='watch') drawWatch(); });
 window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
@@ -433,7 +451,7 @@ window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='wa
 function show(v){ S.view=v; document.querySelector('main').classList.toggle('wide', v==='chart'); document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on', e.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
   $('#title').textContent = {today:'Today', rotation:'Rotation vs Nifty 50', watch:'Watchlist', chart:'Chart'}[v];
-  $('#todayCtl').style.display = v==='today'?'flex':'none'; $('#chartCtl').style.display = v==='chart'?'flex':'none'; $('#chartTools').style.display = v==='chart'?'block':'none';
+  $('#todayCtl').style.display = v==='today'?'flex':'none'; $('#chartCtl').style.display = v==='chart'?'flex':'none'; $('#chartTools').style.display = v==='chart'?'block':'none'; if(v!=='chart' && window.etfPanel) etfPanel(false);
   if(v==='rotation') drawRotation(); if(v==='watch') drawWatch(); if(v==='chart') drawMain();
   history.replaceState(null,'', v==='chart' ? `#chart/${S.cur}/${S.tf}` : `#${v}`); window.scrollTo(0,0); }
 function openChart(slug){ S.cur=slug; show('chart'); }

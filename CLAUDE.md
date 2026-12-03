@@ -46,8 +46,8 @@ and "Decision log" sections, then commit and push.
 12. **ETFs under each index chart** (3 Dec 2026): up to 3 ETFs (#1 pick first) with expense %, fund size, traded/day,
    liquidity warning, TradingView and NSE links. Data = `site/etfs.json`, a snapshot of the Claude Sheet (as of 13 Nov
    2026), keyed by index slug (Ex-Bank and Infra & Logistics also under their monthly-list names). Refresh it from the
-   Sheet when he updates the Sheet. On laptop the wheel zooms the chart, so an "ETFs N" button in the chart header
-   jumps down to them ("↑ Back to the chart" returns).
+   Sheet when he updates the Sheet. Shown in a **right-side panel** opened by the
+   "ETFs N" button at the top right of the chart header (his request, 4 Dec); tap outside / ✕ / Esc closes it.
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 
@@ -141,7 +141,7 @@ Second chance if the OTR bottom was missed.
 - 14 Nov 2026 — OTR adopted as trigger 1; Today screen organised by trigger.
 - 17 Nov 2026 — schedule re-registered after it never fired; workflow then edited from Chirag's own GitHub account.
 - 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
-- 3 Dec 2026 — up to 3 ETFs shown under each index chart (from his ETF sheet).
+- 3 Dec 2026 — up to 3 ETFs per index chart (from his ETF sheet); 4 Dec moved into a right-side panel (his idea).
 - 3 Dec 2026 — searchable sector list on the Chart tab (he noticed search was missing).
 - 3 Dec 2026 — watchlist with stars, synced phone+laptop; alerts unchanged (not limited to starred sectors).
 - 15 Nov 2026 — PLT adopted as trigger 2 (option b previous low; price test = strong, EMA test = caution); full names shown with short names; bigger cards.
