@@ -50,7 +50,17 @@
   #scatter { width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
   .mini { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px; margin-bottom:10px; }
   .mini .hd { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; cursor:pointer; }
-  .mini .box { height:170px; }
+  .mini .box { height:190px; }
+  .star { position:absolute; top:6px; right:8px; font-size:20px; line-height:1; color:#9aa3b5; cursor:pointer; padding:4px; z-index:2; }
+  .star.on { color:#f5d90a; }
+  .tile { position:relative; }
+  .tile .n { padding-right:26px; }
+  #watchBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  #watchBtn.on { color:#f5d90a; border-color:#f5d90a66; }
+  .mini { position:relative; }
+  .mini .hd .star { position:static; padding:0 0 0 8px; }
+  .mini .lvl { font-size:12px; color:var(--muted); margin:2px 0 4px; }
+  .ideas { margin-top:18px; }
   .minis { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:10px; }
   #chartWrap { position:relative; }
   #priceBox { height:52vh; min-height:300px; }
@@ -84,6 +94,7 @@
   </div>
   <div class="row" id="chartCtl" style="margin-top:8px;display:none">
     <select id="pick" aria-label="Choose index"></select>
+    <button id="watchBtn" title="Add to / remove from your watchlist">☆ Watch</button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
   </div>
 </header>
@@ -110,6 +121,7 @@
   <section class="view" id="v-watch">
     <div id="watchHint" class="hint" style="display:none"></div>
     <div class="minis" id="minis"></div>
+    <div class="ideas" id="ideas"></div>
   </section>
 
   <section class="view" id="v-chart">
@@ -210,6 +222,7 @@ async function drawMain(){
   legendAt(n-1);
   $('#pick').value = S.cur;
   if(window.DR) DR.onChart();
+  if(window.DR) refreshStars();
 }
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function niceDate(s){ const [y,m,d]=s.split('-').map(Number); const dt=new Date(y,m-1,d);
@@ -232,13 +245,13 @@ function legendAt(i){
 function tileColor(v){ if(v==null) return '#1b1f27'; const a=Math.min(Math.abs(v)/(S.metric==='chg_1d'?2.5:S.metric==='chg_1w'?5:10),1);
   return v>=0 ? `rgba(34,160,107,${0.15+0.6*a})` : `rgba(229,72,77,${0.15+0.6*a})`; }
 function tile(r){ const v=r[S.metric]; const arrow = r.d_above==null?'':(r.d_above?'▲':'▼')+(r.d_cross?'●':'');
-  return `<div class="tile" style="background:${tileColor(v)}" data-s="${r.slug}"><div class="n">${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}</div>
+  return `<div class="tile" style="background:${tileColor(v)}" data-s="${r.slug}"><span class="star${window.DR&&DR.isWatched(r.slug)?' on':''}" data-star="${r.slug}" title="Watchlist">${window.DR&&DR.isWatched(r.slug)?'★':'☆'}</span><div class="n">${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}</div>
     <div class="v">${fmtPct(v)}</div><div class="s"><span>${arrow} 5EMA</span><span>RSI ${r.rsi14??'–'}</span></div></div>`; }
 function nearTile(r){
   const o=r.otr, testing=o.state==='testing';
   const bg = testing ? 'rgba(245,165,36,.18)' : `rgba(34,160,107,${0.12+0.5*Math.max(0,1-o.dist/6)})`;
   const status = testing ? `Testing now · ${o.kind.replace(' (deep buy)',' — deep buy')}` : 'Untested old top';
-  return `<div class="tile" style="background:${bg};min-height:150px" data-s="${r.slug}">
+  return `<div class="tile" style="background:${bg};min-height:150px" data-s="${r.slug}"><span class="star${window.DR&&DR.isWatched(r.slug)?' on':''}" data-star="${r.slug}" title="Watchlist">${window.DR&&DR.isWatched(r.slug)?'★':'☆'}</span>
     <div class="n">${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}${r.daily_tracked?'':' <span class="tag">monthly</span>'}</div>
     <div class="v">${o.dist>=0?'+':''}${o.dist.toFixed(1)}% <span style="font-size:12px;font-weight:500;opacity:.85">from old top</span></div>
     <div class="s"><span>Old top ${o.level.toLocaleString('en-IN',{maximumFractionDigits:0})} (${o.since})</span></div>
@@ -248,7 +261,7 @@ function pltTile(r){
   const o=r.plt, testing=o.state==='testing';
   const bg = testing ? 'rgba(192,132,252,.18)' : `rgba(76,201,240,${0.10+0.4*Math.max(0,1-Math.abs(o.dist)/6)})`;
   const status = testing ? `Tested ${o.heads_up} · ${o.kind.startsWith('price')?'price test (strong)':'EMA reached low — may break first'}` : 'Waiting for pullback';
-  return `<div class="tile" style="background:${bg};min-height:150px" data-s="${r.slug}">
+  return `<div class="tile" style="background:${bg};min-height:150px" data-s="${r.slug}"><span class="star${window.DR&&DR.isWatched(r.slug)?' on':''}" data-star="${r.slug}" title="Watchlist">${window.DR&&DR.isWatched(r.slug)?'★':'☆'}</span>
     <div class="n">${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}${r.daily_tracked?'':' <span class="tag">monthly</span>'}</div>
     <div class="v">${o.dist>=0?'+':''}${o.dist.toFixed(1)}% <span style="font-size:12px;font-weight:500;opacity:.85">from previous low</span></div>
     <div class="s"><span>Prev low ${o.level.toLocaleString('en-IN',{maximumFractionDigits:0})} (${o.since}) · high ${o.high.toLocaleString('en-IN',{maximumFractionDigits:0})}</span></div>
@@ -301,22 +314,39 @@ function drawRotation(){
 }
 
 // ---------- watchlist
+let watchGen=0;
 async function drawWatch(){
-  let names = S.settings.watchlist||[], auto=false;
-  if(!names.length){ auto=true; names = S.list.filter(r=>r.zone==='Improving' && r.daily_tracked).sort((a,b)=>b.rs_1m-a.rs_1m).slice(0,8).map(r=>r.name); }
-  $('#watchHint').style.display = auto ? 'block':'none';
-  $('#watchHint').innerHTML = 'Your watchlist is empty, so this shows the sectors in the <b>Improving</b> zone (possible new opportunities). Tell Claude which sectors to watch and they will appear here.';
+  const gen=++watchGen, mine=(window.DR?DR.watch():[]).filter(s=>S.list.some(r=>r.slug===s));
+  const hint=$('#watchHint'); hint.style.display = mine.length ? 'none' : 'block';
+  hint.innerHTML = 'Your watchlist is empty. Tap <b>☆</b> on any card or on a chart to add a sector — it will show here on your phone and laptop.';
   const box=$('#minis'); box.innerHTML='';
-  for(const name of names){ const r=S.list.find(x=>x.name===name); if(!r) continue;
+  const ideas = S.list.filter(r=>r.zone==='Improving' && r.daily_tracked && !mine.includes(r.slug)).sort((a,b)=>b.rs_1m-a.rs_1m).slice(0,6);
+  const ib=$('#ideas'); ib.innerHTML = ideas.length ? `<h2>Ideas — Improving zone vs Nifty 50</h2><p class="muted">Gaining strength over the last month. Tap ☆ to watch.</p><div class="grid">${ideas.map(tile).join('')}</div>` : '';
+  for(const slug of mine){ const r=S.list.find(x=>x.slug===slug);
     const el=document.createElement('div'); el.className='mini';
-    el.innerHTML=`<div class="hd" data-s="${r.slug}"><b>${r.name}</b><span><span class="${cls(r.chg_1d)}">${fmtPct(r.chg_1d)}</span> · RSI ${r.rsi14??'–'}</span></div><div class="box"></div>`;
+    const otr = r.otr ? `OTR old top ${r.otr.level.toLocaleString('en-IN',{maximumFractionDigits:0})} (${r.otr.dist>=0?'+':''}${r.otr.dist.toFixed(1)}%)` : '';
+    const plt = r.plt ? `PLT prev low ${r.plt.level.toLocaleString('en-IN',{maximumFractionDigits:0})} (${r.plt.dist>=0?'+':''}${r.plt.dist.toFixed(1)}%)` : '';
+    const lines = DR.lines(slug).map(d=>`${d.alert===false?'':'🔔'}${d.p1.p.toLocaleString('en-IN',{maximumFractionDigits:0})}`);
+    el.innerHTML=`<div class="hd"><b data-s="${r.slug}">${r.name}</b><span><span class="${cls(r.chg_1d)}">${fmtPct(r.chg_1d)}</span> · RSI ${r.rsi14??'–'}<span class="star on" data-star="${r.slug}" title="Remove from watchlist">★</span></span></div>`+
+      `<div class="lvl">${[otr,plt,lines.length?'Your lines: '+lines.join(', '):''].filter(Boolean).join(' · ')||'&nbsp;'}</div><div class="box" data-s="${r.slug}"></div>`;
     box.appendChild(el);
-    const d=await load(r.slug), rows=d.daily.slice(-90);
+    const d=await load(r.slug); if(gen!==watchGen) return;
+    const rows=d.daily.slice(-120);
     const ch=LightweightCharts.createChart(el.querySelector('.box'), {...chartOpts(), handleScroll:false, handleScale:false});
-    candleSeries(ch).setData(hollow(rows)); maLines(ch, d.daily, 'daily').forEach(x=>{ const keep=new Set(rows.map(z=>z[0])); x.s.setData(x.s.data().filter(p=>keep.has(p.time))); });
+    const cs=candleSeries(ch); cs.setData(hollow(rows));
+    maLines(ch, d.daily, 'daily').forEach(x=>{ const keep=new Set(rows.map(z=>z[0])); x.s.setData(x.s.data().filter(p=>keep.has(p.time))); });
+    DR.lines(slug).forEach(dw=>cs.createPriceLine({ price:dw.p1.p, color:'#ff8c42', lineWidth:1, lineStyle:0, axisLabelVisible:true, title:dw.alert===false?'':'🔔' }));
+    if(r.otr) cs.createPriceLine({ price:r.otr.level, color:'#22a06b', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:'OTR' });
+    if(r.plt) cs.createPriceLine({ price:r.plt.level, color:'#c084fc', lineWidth:1, lineStyle:1, axisLabelVisible:false, title:'PLT' });
     ch.timeScale().fitContent();
   }
 }
+function refreshStars(){
+  document.querySelectorAll('[data-star]').forEach(s=>{ const on=DR.isWatched(s.dataset.star); s.classList.toggle('on',on); s.textContent=on?'★':'☆'; });
+  const b=$('#watchBtn'); if(b && S.cur){ const on=DR.isWatched(S.cur); b.classList.toggle('on',on); b.textContent = on?'★ Watching':'☆ Watch'; }
+}
+window.addEventListener('watch-changed', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
+window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
 
 // ---------- navigation
 function show(v){ S.view=v; document.querySelector('main').classList.toggle('wide', v==='chart'); document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on', e.id==='v-'+v));
@@ -326,6 +356,8 @@ function show(v){ S.view=v; document.querySelector('main').classList.toggle('wid
   if(v==='rotation') drawRotation(); if(v==='watch') drawWatch(); if(v==='chart') drawMain();
   history.replaceState(null,'', v==='chart' ? `#chart/${S.cur}/${S.tf}` : `#${v}`); window.scrollTo(0,0); }
 function openChart(slug){ S.cur=slug; show('chart'); }
+document.addEventListener('click', e=>{ const st=e.target.closest('[data-star]'); if(st){ e.stopPropagation(); if(window.DR) DR.toggleWatch(st.dataset.star); return; } }, true);
+$('#watchBtn').addEventListener('click', ()=>{ if(window.DR && S.cur) DR.toggleWatch(S.cur); });
 document.addEventListener('click', e=>{ const t=e.target.closest('[data-s]'); if(t && !t.closest('nav')) openChart(t.dataset.s); });
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 $('#showAll').addEventListener('click',()=>{ const box=$('#allBox'), open=box.style.display==='none'; box.style.display=open?'block':'none'; $('#showAll').textContent = open?'Hide all sectors ▴':'Show all sectors ▾'; });

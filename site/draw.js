@@ -16,7 +16,7 @@ const DR = window.DR = { tool:'cursor', magnet:true, data:{version:1, drawings:{
   pending:null, hover:null, sel:null, prim:null, gist:null, status:'' };
 try { const c = JSON.parse(localStorage.getItem(LS.cache)||'null'); if(c && c.drawings) DR.data = c; } catch(e){}
 try { DR.gist = localStorage.getItem(LS.gist); } catch(e){}
-try { JSON.parse(localStorage.getItem('inv_dirty')||'[]').forEach(s=>DR.dirty.add(s)); } catch(e){}
+try { JSON.parse(localStorage.getItem('inv_dirty')||'[]').forEach(s=>DR.dirty.add(s)); DR.dirtyWatch = localStorage.getItem('inv_dirtyw')==='1'; } catch(e){}
 const token = () => { try { return localStorage.getItem(LS.token)||''; } catch(e){ return ''; } };
 const list = () => (DR.data.drawings[S.cur] ||= []);
 const today = () => new Date().toISOString().slice(0,10);
@@ -182,7 +182,7 @@ document.addEventListener('keydown', e=>{
 const api = (path, opt={}) => fetch('https://api.github.com'+path, { ...opt, cache:'no-store',
   headers:{ 'Accept':'application/vnd.github+json', ...(token()?{Authorization:'Bearer '+token()}:{}), ...(opt.headers||{}) } });
 function status(s){ DR.status=s; ui(); }
-function cache(){ try { localStorage.setItem(LS.cache, JSON.stringify(DR.data)); localStorage.setItem('inv_dirty', JSON.stringify([...DR.dirty])); } catch(e){} }
+function cache(){ try { localStorage.setItem(LS.cache, JSON.stringify(DR.data)); localStorage.setItem('inv_dirty', JSON.stringify([...DR.dirty])); localStorage.setItem('inv_dirtyw', DR.dirtyWatch?'1':'0'); } catch(e){} }
 async function findGist(){
   if(DR.gist) return DR.gist;
   const r = await api(token() ? '/gists?per_page=100' : `/users/${OWNER}/gists?per_page=100`); if(!r.ok) throw new Error(r.status);
@@ -221,6 +221,7 @@ async function push(){
     if(!r.ok) throw new Error(r.status===401||r.status===403 ? 'key' : r.status);
     const g = await r.json(); DR.gist=g.id; try{ localStorage.setItem(LS.gist, g.id); }catch(e){}
     DR.data = merged; DR.dirty.clear(); DR.dirtyWatch=false; cache(); status('Synced'); redraw();
+    window.dispatchEvent(new Event('drawings-loaded'));
   } catch(e){ status(e.message==='key' ? 'Key problem — tap' : 'Not saved — tap'); }
 }
 async function connect(){
@@ -236,6 +237,17 @@ async function connect(){
   else { status('This device'); }
 }
 DR.save = save; DR.load = load;
+
+// ---------- watchlist (list of index slugs, synced in the same gist)
+DR.watch = () => DR.data.watchlist || [];
+DR.isWatched = slug => DR.watch().includes(slug);
+DR.toggleWatch = function(slug){
+  const w = [...DR.watch()], i = w.indexOf(slug);
+  if(i>=0) w.splice(i,1); else w.push(slug);
+  DR.data.watchlist = w; DR.dirtyWatch = true; save();
+  window.dispatchEvent(new Event('watch-changed'));
+};
+DR.lines = slug => (DR.data.drawings[slug]||[]).filter(d=>d.type==='hline'||d.type==='hray');
 
 // ---------- wire into the chart
 DR.attach = function(){
@@ -255,7 +267,8 @@ DR.attach = function(){
     onClick({point:pt});
   }, true);
   $('#drawBar').addEventListener('click', onBar);
-  ui(); load();
+  ui(); redraw();
 };
+load();                                   // drawings + watchlist, at page start
 DR.onChart = function(){ DR.pending=null; DR.sel=null; ui(); redraw(); };
 })();
