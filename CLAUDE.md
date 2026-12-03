@@ -46,7 +46,8 @@ and "Decision log" sections, then commit and push.
 12. **ETFs under each index chart** (3 Dec 2026): up to 3 ETFs (#1 pick first) with expense %, fund size, traded/day,
    liquidity warning, TradingView and NSE links. Data = `site/etfs.json`, a snapshot of the Claude Sheet (as of 13 Nov
    2026), keyed by index slug (Ex-Bank and Infra & Logistics also under their monthly-list names). Refresh it from the
-   Sheet when he updates the Sheet.
+   Sheet when he updates the Sheet. On laptop the wheel zooms the chart, so an "ETFs N" button in the chart header
+   jumps down to them ("↑ Back to the chart" returns).
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 

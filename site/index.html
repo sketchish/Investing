@@ -57,6 +57,9 @@
   .tile .n { padding-right:26px; }
   #watchBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
   #watchBtn.on { color:#f5d90a; border-color:#f5d90a66; }
+  #etfBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  #etfBtn b { color:#4ade80; }
+  .backup { background:none; border:0; color:#4c8dff; font:inherit; font-size:14px; cursor:pointer; padding:8px 0; }
   .mini { position:relative; }
   .mini .hd .star { position:static; padding:0 0 0 8px; }
   .mini .lvl { font-size:12px; color:var(--muted); margin:2px 0 4px; }
@@ -124,6 +127,7 @@
     <select id="pick" aria-label="Choose index" style="display:none"></select>
     <button id="pickBtn" aria-label="Choose sector"><span id="pickName">Choose sector</span> <span style="opacity:.6">🔍</span></button>
     <button id="watchBtn" title="Add to / remove from your watchlist">☆ Watch</button>
+    <button id="etfBtn" title="ETFs that track this index">ETFs</button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
   </div>
   <div id="chartTools" style="display:none;margin-top:8px"><div id="drawBar"></div><div id="drawHint"></div></div>
@@ -381,15 +385,20 @@ async function drawEtfs(){
   const box=$('#etfBox'); if(!box) return;
   if(!ETFS){ try{ ETFS=await (await fetch('etfs.json')).json(); }catch(e){ ETFS={etfs:{}}; } }
   const list=(ETFS.etfs[S.cur]||[]).slice(0,3), r=S.list.find(x=>x.slug===S.cur);
-  if(!list.length){ box.innerHTML=`<h2>ETFs</h2><p class="muted">No ETF tracks ${r?r.name:'this index'} yet, so it can't be bought as one fund.</p>`; return; }
+  $('#etfBtn').innerHTML = list.length ? `ETFs <b>${list.length}</b>` : 'ETFs';
+  if(!list.length){ box.innerHTML=`<h2 id="etfHead">ETFs</h2><p class="muted">No ETF tracks ${r?r.name:'this index'} yet, so it can't be bought as one fund.</p>`; return; }
   const n=v=>v==null?'–':v.toLocaleString('en-IN',{maximumFractionDigits:2});
-  box.innerHTML = `<h2>ETFs to buy ${r?r.name:''}</h2><p class="muted" style="margin:0">Up to 3, liquid first, then cheapest. Figures as of ${ETFS.as_of}; check the fund's factsheet before buying.</p><div class="etfs">`+
+  box.innerHTML = `<h2 id="etfHead">ETFs to buy ${r?r.name:''}</h2><p class="muted" style="margin:0">Up to 3, liquid first, then cheapest. Figures as of ${ETFS.as_of}; check the fund's factsheet before buying.</p><div class="etfs">`+
     list.map((e,i)=>`<div class="etf${i===0?' best':''}"><div class="top"><span class="sym">${e.symbol}</span><span class="rk">${i===0?'#1 pick':'#'+(i+1)}</span></div>
       <div class="nm">${e.name}</div>
       <div class="facts"><span><b>${n(e.expense)}%</b>Expense / yr</span><span><b>₹${n(e.aum)} Cr</b>Fund size</span><span><b>₹${n(e.traded)} Cr</b>Traded / day</span></div>
       ${e.note?`<div class="warn">⚠ ${e.note}</div>`:''}
-      <div class="links"><a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">TradingView ↗</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">NSE ↗</a></div></div>`).join('')+`</div>`;
+      <div class="links"><a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">TradingView ↗</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">NSE ↗</a></div></div>`).join('')+`</div><button class="backup" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to the chart</button>`;
 }
+
+$('#etfBtn').addEventListener('click', ()=>{ const h=$('#etfHead'); if(!h) return;
+  const top=h.getBoundingClientRect().top + window.scrollY - $('header').offsetHeight - 8;
+  window.scrollTo({top, behavior:'smooth'}); });
 
 // ---------- sector search
 function grpOf(r){ return r.benchmark ? 'Benchmark' : (window.DR && DR.isWatched(r.slug)) ? 'Your watchlist' : r.daily_tracked ? 'Tracked daily' : 'Monthly only'; }
