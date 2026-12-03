@@ -119,6 +119,8 @@ Second chance if the OTR bottom was missed.
 - Schedule works (14+ automatic runs) but GitHub often starts it hours late; he hasn't asked for a backup timer.
 - Built drawing tools (he chose: lines + Fib, sync phone+laptop, email alerts on his horizontal lines).
 - Built the watchlist (stars, synced). He said: no special alerts for starred sectors.
+- He made two gist-only keys ("Investing drawings - laptop" and "- phone"); both devices show Connected. Gist exists.
+- Drawing toolbar moved into the sticky header (`#chartTools`) so it is never hidden when scrolling on the phone.
 
 ## Open / next
 

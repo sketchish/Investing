@@ -92,7 +92,9 @@
   #drawBar button.on { background:#2b3a5c; border-color:#4c8dff; color:#fff; }
   #drawBar .dsep { flex:0 0 1px; height:24px; background:var(--line); margin:0 4px; }
   #drawBar .dsync { width:auto; padding:0 10px; gap:6px; display:flex; font-size:12px; color:var(--muted); }
-  #drawHint { min-height:16px; font-size:12px; color:#f5d90a; margin:0 0 4px; }
+  #drawHint { font-size:12px; color:#f5d90a; margin:0; }
+  #drawHint:empty { display:none; }
+  #drawBar { padding-bottom:0 !important; }
   .hint { background:var(--panel); border:1px dashed var(--line); border-radius:12px; padding:12px; color:var(--muted); font-size:13px; }
 </style>
 </head>
@@ -110,6 +112,7 @@
     <button id="watchBtn" title="Add to / remove from your watchlist">☆ Watch</button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
   </div>
+  <div id="chartTools" style="display:none;margin-top:8px"><div id="drawBar"></div><div id="drawHint"></div></div>
 </header>
 
 <main>
@@ -138,8 +141,6 @@
   </section>
 
   <section class="view" id="v-chart">
-    <div id="drawBar"></div>
-    <div id="drawHint"></div>
     <div id="chartWrap">
       <div id="legend"></div>
       <div id="priceBox"></div>
@@ -391,7 +392,7 @@ window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='wa
 function show(v){ S.view=v; document.querySelector('main').classList.toggle('wide', v==='chart'); document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on', e.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
   $('#title').textContent = {today:'Today', rotation:'Rotation vs Nifty 50', watch:'Watchlist', chart:'Chart'}[v];
-  $('#todayCtl').style.display = v==='today'?'flex':'none'; $('#chartCtl').style.display = v==='chart'?'flex':'none';
+  $('#todayCtl').style.display = v==='today'?'flex':'none'; $('#chartCtl').style.display = v==='chart'?'flex':'none'; $('#chartTools').style.display = v==='chart'?'block':'none';
   if(v==='rotation') drawRotation(); if(v==='watch') drawWatch(); if(v==='chart') drawMain();
   history.replaceState(null,'', v==='chart' ? `#chart/${S.cur}/${S.tf}` : `#${v}`); window.scrollTo(0,0); }
 function openChart(slug){ S.cur=slug; show('chart'); }
