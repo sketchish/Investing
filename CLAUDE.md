@@ -41,6 +41,8 @@ and "Decision log" sections, then commit and push.
 10. **Watchlist** (3 Dec 2026): ☆ on every card and "☆ Watch" on the chart; list of slugs synced in the same gist
    (`watchlist`). Watchlist tab = his starred sectors (120-day mini charts with his lines, OTR/PLT levels) + "Ideas —
    Improving zone". Alerts are NOT limited to the watchlist (he said so).
+11. **Sector search** (3 Dec 2026): the chart's sector picker is a searchable list (🔍 button, `#finder`; `/` opens it on
+   laptop), grouped Your watchlist / Benchmark / Tracked daily / Monthly only, with ☆ in each row.
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 
@@ -132,5 +134,6 @@ Second chance if the OTR bottom was missed.
 - 14 Nov 2026 — OTR adopted as trigger 1; Today screen organised by trigger.
 - 17 Nov 2026 — schedule re-registered after it never fired; workflow then edited from Chirag's own GitHub account.
 - 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
+- 3 Dec 2026 — searchable sector list on the Chart tab (he noticed search was missing).
 - 3 Dec 2026 — watchlist with stars, synced phone+laptop; alerts unchanged (not limited to starred sectors).
 - 15 Nov 2026 — PLT adopted as trigger 2 (option b previous low; price test = strong, EMA test = caution); full names shown with short names; bigger cards.

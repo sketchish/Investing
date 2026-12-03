@@ -61,6 +61,18 @@
   .mini .hd .star { position:static; padding:0 0 0 8px; }
   .mini .lvl { font-size:12px; color:var(--muted); margin:2px 0 4px; }
   .ideas { margin-top:18px; }
+  #pickBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; max-width:100%; text-align:left; }
+  #finder { position:fixed; inset:0; z-index:50; background:#0e1117; display:none; flex-direction:column; padding:max(12px,env(safe-area-inset-top)) 12px 12px; }
+  #finder.on { display:flex; }
+  #finder .top { display:flex; gap:8px; max-width:760px; width:100%; margin:0 auto; }
+  #finder input { flex:1; background:var(--panel); color:var(--text); border:1px solid #4c8dff; border-radius:10px; padding:11px 12px; font:inherit; font-size:16px; }
+  #finder .x { background:none; border:0; color:var(--text); font-size:15px; cursor:pointer; padding:0 6px; }
+  #finder .res { overflow-y:auto; max-width:760px; width:100%; margin:10px auto 0; }
+  #finder .g { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:12px 4px 4px; }
+  #finder .it { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 10px; border-bottom:1px solid var(--line); cursor:pointer; font-size:15px; }
+  #finder .it:hover, #finder .it.cur { background:#1b2230; }
+  #finder .it .r { font-size:13px; color:var(--muted); white-space:nowrap; }
+  #finder .it .star { position:static; padding:0 0 0 6px; }
   .minis { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:10px; }
   #chartWrap { position:relative; }
   #priceBox { height:52vh; min-height:300px; }
@@ -93,7 +105,8 @@
     </div>
   </div>
   <div class="row" id="chartCtl" style="margin-top:8px;display:none">
-    <select id="pick" aria-label="Choose index"></select>
+    <select id="pick" aria-label="Choose index" style="display:none"></select>
+    <button id="pickBtn" aria-label="Choose sector"><span id="pickName">Choose sector</span> <span style="opacity:.6">🔍</span></button>
     <button id="watchBtn" title="Add to / remove from your watchlist">☆ Watch</button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
   </div>
@@ -136,6 +149,10 @@
   </section>
 </main>
 
+<div id="finder" role="dialog" aria-label="Find a sector">
+  <div class="top"><input id="findIn" type="search" placeholder="Search sectors, e.g. bank, pharma, IT, gold" autocomplete="off"><button class="x" id="findX">Close</button></div>
+  <div class="res" id="findRes"></div>
+</div>
 <nav>
   <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Today</button>
   <button data-v="rotation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>Rotation</button>
@@ -220,7 +237,7 @@ async function drawMain(){
   main.d=d; main.rows=rows; main.rsiVals=r; main.index=new Map(rows.map((x,i)=>[x[0],i]));
   main.maVals=(S.settings.moving_averages[S.tf]||[]).map(m=>((m.type||'SMA').toUpperCase()==='EMA'?ema(closes,m.length):sma(closes,m.length)));
   legendAt(n-1);
-  $('#pick').value = S.cur;
+  $('#pick').value = S.cur; $('#pickName').textContent = d.name;
   if(window.DR) DR.onChart();
   if(window.DR) refreshStars();
 }
@@ -341,11 +358,33 @@ async function drawWatch(){
     ch.timeScale().fitContent();
   }
 }
+// ---------- sector search
+function grpOf(r){ return r.benchmark ? 'Benchmark' : (window.DR && DR.isWatched(r.slug)) ? 'Your watchlist' : r.daily_tracked ? 'Tracked daily' : 'Monthly only'; }
+function renderFind(){
+  const q=$('#findIn').value.trim().toLowerCase(), words=q.split(/\s+/).filter(Boolean);
+  const hit=r=>{ const s=(r.name+' '+(r.sector||'')+' '+(r.etf||'')).toLowerCase(); return words.every(w=>s.includes(w)); };
+  const order=['Your watchlist','Benchmark','Tracked daily','Monthly only'], gs={};
+  S.list.filter(hit).forEach(r=>(gs[grpOf(r)] ||= []).push(r));
+  const html = order.filter(g=>gs[g]).map(g=>`<div class="g">${g} (${gs[g].length})</div>`+gs[g].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>
+    `<div class="it${r.slug===S.cur?' cur':''}" data-find="${r.slug}"><span>${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}</span>`+
+    `<span class="r"><span class="${cls(r.chg_1d)}">${fmtPct(r.chg_1d)}</span><span class="star${DR.isWatched(r.slug)?' on':''}" data-star="${r.slug}">${DR.isWatched(r.slug)?'★':'☆'}</span></span></div>`).join('')).join('');
+  $('#findRes').innerHTML = html || '<p class="muted" style="padding:10px">No sector matches. Try a shorter word.</p>';
+}
+function openFind(){ $('#finder').classList.add('on'); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
+function closeFind(){ $('#finder').classList.remove('on'); }
+$('#pickBtn').addEventListener('click', openFind);
+$('#findX').addEventListener('click', closeFind);
+$('#findIn').addEventListener('input', renderFind);
+$('#findIn').addEventListener('keydown', e=>{ if(e.key==='Escape') closeFind(); if(e.key==='Enter'){ const f=$('#findRes [data-find]'); if(f) f.click(); } });
+$('#findRes').addEventListener('click', e=>{ if(e.target.closest('[data-star]')) return; const it=e.target.closest('[data-find]'); if(!it) return;
+  closeFind(); S.cur=it.dataset.find; if(S.view==='chart') { drawMain(); history.replaceState(null,'',`#chart/${S.cur}/${S.tf}`); } else show('chart'); });
+document.addEventListener('keydown', e=>{ if(e.key==='/' && !$('#finder').classList.contains('on') && e.target.tagName!=='INPUT'){ e.preventDefault(); openFind(); } });
+
 function refreshStars(){
   document.querySelectorAll('[data-star]').forEach(s=>{ const on=DR.isWatched(s.dataset.star); s.classList.toggle('on',on); s.textContent=on?'★':'☆'; });
   const b=$('#watchBtn'); if(b && S.cur){ const on=DR.isWatched(S.cur); b.classList.toggle('on',on); b.textContent = on?'★ Watching':'☆ Watch'; }
 }
-window.addEventListener('watch-changed', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
+window.addEventListener('watch-changed', ()=>{ refreshStars(); if($('#finder').classList.contains('on')) renderFind(); if(S.view==='watch') drawWatch(); });
 window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
 
 // ---------- navigation
