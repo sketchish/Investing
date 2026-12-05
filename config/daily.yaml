@@ -214,3 +214,9 @@ indices:
 - name: Silver (domestic)
   sector: Commodity – Silver
   etf: SILVERBEES
+- name: Gold (international, COMEX)
+  sector: Commodity – Gold
+  yahoo: GC=F            # COMEX gold futures, US$ per ounce (continuous front month)
+- name: Silver (international, COMEX)
+  sector: Commodity – Silver
+  yahoo: SI=F            # COMEX silver futures, US$ per ounce

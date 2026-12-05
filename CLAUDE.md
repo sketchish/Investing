@@ -133,6 +133,9 @@ Second chance if the OTR bottom was missed.
 - He made two gist-only keys ("Investing drawings - laptop" and "- phone"); both devices show Connected. Gist exists.
 - Drawing toolbar moved into the sticky header (`#chartTools`) so it is never hidden when scrolling on the phone.
 
+- 5 Dec: added **Gold / Silver (international, COMEX)** to the daily list (Yahoo `GC=F` / `SI=F`, US$ per ounce).
+  He asked about MCX gold futures: no free MCX data; told him "Gold (domestic)" (GOLDBEES price) is the better one to track.
+
 ## Open / next
 
 - [ ] **Trigger 3** — he will teach it next.
