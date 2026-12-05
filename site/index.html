@@ -100,6 +100,8 @@
   #finder .it:hover, #finder .it.cur { background:#1b2230; }
   #finder .it .r { font-size:13px; color:var(--muted); white-space:nowrap; }
   #finder .it .star { position:static; padding:0 0 0 6px; }
+  #finder .it.add { color:#4ade80; }
+  #finder .rm { background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:4px 9px; cursor:pointer; font:inherit; }
   .minis { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:10px; }
   #chartWrap { position:relative; }
   #priceBox { height:52vh; min-height:300px; }
@@ -338,14 +340,14 @@ function drawToday(){
   $('#triggers').innerHTML = TRIGGERS.map(tr=>{ const rs=tr.pick(S.list);
     return `<h2 style="margin-top:4px">${tr.name} <span class="muted">(${rs.length})</span></h2><p class="muted" style="margin:-4px 0 10px">${tr.desc}</p>`+
       `<div class="grid big">${rs.length ? rs.map(tr.tile).join('') : `<div class="hint">${tr.empty}</div>`}</div>`; }).join('<div style="height:14px"></div>');
-  $('#tiles').innerHTML = S.list.filter(r=>r.daily_tracked && !r.benchmark).sort(sortF).map(tile).join('');
+  $('#tiles').innerHTML = S.list.filter(r=>r.daily_tracked && !r.benchmark && !r.custom).sort(sortF).map(tile).join('');
   $('#tilesM').innerHTML = S.list.filter(r=>!r.daily_tracked).sort(sortF).map(tile).join('');
 }
 
 // ---------- rotation
 const ZC = { Leading:'#22a06b', Weakening:'#f5a524', Lagging:'#e5484d', Improving:'#4c8dff' };
 function drawRotation(){
-  const rs = S.list.filter(r=>r.zone && r.daily_tracked);
+  const rs = S.list.filter(r=>r.zone && r.daily_tracked && !r.custom);
   const W=360,H=300,P=26, xs=rs.map(r=>r.rs_3m), ys=rs.map(r=>r.rs_1m);
   const q=(a,p)=>{ const s=a.map(Math.abs).sort((x,y)=>x-y); return s[Math.floor((s.length-1)*p)]||1; };
   const mx=Math.max(3,q(xs,0.9))*1.25, my=Math.max(2,q(ys,0.9))*1.25;   // ignore extreme outliers so the cluster spreads out
@@ -370,10 +372,11 @@ function drawRotation(){
 let watchGen=0;
 async function drawWatch(){
   const gen=++watchGen, mine=(window.DR?DR.watch():[]).filter(s=>S.list.some(r=>r.slug===s));
-  const hint=$('#watchHint'); hint.style.display = mine.length ? 'none' : 'block';
-  hint.innerHTML = 'Your watchlist is empty. Tap <b>☆</b> on any card or on a chart to add a sector — it will show here on your phone and laptop.';
-  const box=$('#minis'); box.innerHTML='';
-  const ideas = S.list.filter(r=>r.zone==='Improving' && r.daily_tracked && !mine.includes(r.slug)).sort((a,b)=>b.rs_1m-a.rs_1m).slice(0,6);
+  const pend=pendingCustom();
+  const hint=$('#watchHint'); hint.style.display = (mine.length||pend.length) ? 'none' : 'block';
+  hint.innerHTML = 'Your watchlist is empty. Tap <b>☆</b> on any card or on a chart to add a sector. To add a stock or another index, open the Chart tab, tap 🔍 and type its symbol (e.g. RELIANCE), then tap ＋ Add.';
+  const box=$('#minis'); box.innerHTML = pend.map(c=>`<div class="mini"><div class="hd"><b>${c.name}</b><button class="rm" data-rm="${c.slug}" style="background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 9px;cursor:pointer">✕</button></div><div class="lvl">${pendingNote(c)}</div></div>`).join('');
+  const ideas = S.list.filter(r=>r.zone==='Improving' && r.daily_tracked && !r.custom && !mine.includes(r.slug)).sort((a,b)=>b.rs_1m-a.rs_1m).slice(0,6);
   const ib=$('#ideas'); ib.innerHTML = ideas.length ? `<h2>Ideas — Improving zone vs Nifty 50</h2><p class="muted">Gaining strength over the last month. Tap ☆ to watch.</p><div class="grid">${ideas.map(tile).join('')}</div>` : '';
   for(const slug of mine){ const r=S.list.find(x=>x.slug===slug);
     const el=document.createElement('div'); el.className='mini';
@@ -419,16 +422,30 @@ $('#etfShade').addEventListener('click', ()=>etfPanel(false));
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') etfPanel(false); });
 
 // ---------- sector search
-function grpOf(r){ return r.benchmark ? 'Benchmark' : (window.DR && DR.isWatched(r.slug)) ? 'Your watchlist' : r.daily_tracked ? 'Tracked daily' : 'Monthly only'; }
+function grpOf(r){ return r.benchmark ? 'Benchmark' : (window.DR && DR.isWatched(r.slug)) ? 'Your watchlist' : r.custom ? 'Your symbols' : r.daily_tracked ? 'Tracked daily' : 'Monthly only'; }
+// your own symbols that have no data yet (added today, or not found)
+function pendingCustom(){ return (window.DR ? DR.custom() : []).map(c=>({...c, slug:DR.slugOf(c.name)})).filter(c=>!S.list.some(r=>r.slug===c.slug)); }
+function pendingNote(c){ return S.missing.includes(c.slug) ? '⚠ Not found — check the symbol, then remove and add again' : '⏳ Chart arrives after the evening update (about 6–9 pm)'; }
+const KINDS = { nse:'NSE stock or ETF', bse:'BSE stock (code or symbol)', nifty:'Nifty index (exact name)' };
+function addRow(q){
+  if(!q || !window.DR) return '';
+  const sym=q.trim(), up=sym.toUpperCase().replace(/\s+/g,''), looksIndex=/^nifty|^bse /i.test(sym);
+  const opts = looksIndex ? [['nifty', sym]] : [['nse', up],['bse', up]];
+  return `<div class="g">Add your own</div>`+opts.map(([k,n])=>`<div class="it add" data-add="${k}" data-sym="${k==='nifty'?sym:up}"><span>＋ Add <b>${n}</b> <span class="muted">(${KINDS[k]})</span></span></div>`).join('')+
+    (DR.hasKey()?'':`<p class="muted" style="padding:6px 10px">Tip: connect ☁ sync first, so the evening update can see what you add.</p>`);
+}
 function renderFind(){
   const q=$('#findIn').value.trim().toLowerCase(), words=q.split(/\s+/).filter(Boolean);
   const hit=r=>{ const s=(r.name+' '+(r.sector||'')+' '+(r.etf||'')).toLowerCase(); return words.every(w=>s.includes(w)); };
-  const order=['Your watchlist','Benchmark','Tracked daily','Monthly only'], gs={};
+  const order=['Your watchlist','Your symbols','Benchmark','Tracked daily','Monthly only'], gs={};
   S.list.filter(hit).forEach(r=>(gs[grpOf(r)] ||= []).push(r));
   const html = order.filter(g=>gs[g]).map(g=>`<div class="g">${g} (${gs[g].length})</div>`+gs[g].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>
     `<div class="it${r.slug===S.cur?' cur':''}" data-find="${r.slug}"><span>${r.name}${r.source==='etf'?' <span class="tag">ETF</span>':''}</span>`+
     `<span class="r"><span class="${cls(r.chg_1d)}">${fmtPct(r.chg_1d)}</span><span class="star${DR.isWatched(r.slug)?' on':''}" data-star="${r.slug}">${DR.isWatched(r.slug)?'★':'☆'}</span></span></div>`).join('')).join('');
-  $('#findRes').innerHTML = html || '<p class="muted" style="padding:10px">No sector matches. Try a shorter word.</p>';
+  const pend = pendingCustom().filter(c=>!words.length || words.every(w=>(c.name+' '+c.symbol).toLowerCase().includes(w)));
+  const pendHtml = pend.length ? `<div class="g">Your symbols — waiting for data</div>`+pend.map(c=>`<div class="it"><span>${c.name}<br><span class="muted" style="font-size:12px">${pendingNote(c)}</span></span><span class="r"><button class="rm" data-rm="${c.slug}" title="Remove">✕</button></span></div>`).join('') : '';
+  const exact = S.list.some(r=>r.name.toLowerCase()===q) || pend.some(c=>c.name.toLowerCase()===q);
+  $('#findRes').innerHTML = pendHtml + (html || (q?'<p class="muted" style="padding:10px">Not in your list yet.</p>':'')) + (exact?'':addRow(q));
 }
 function openFind(){ $('#finder').classList.add('on'); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
 function closeFind(){ $('#finder').classList.remove('on'); }
@@ -436,7 +453,12 @@ $('#pickBtn').addEventListener('click', openFind);
 $('#findX').addEventListener('click', closeFind);
 $('#findIn').addEventListener('input', renderFind);
 $('#findIn').addEventListener('keydown', e=>{ if(e.key==='Escape') closeFind(); if(e.key==='Enter'){ const f=$('#findRes [data-find]'); if(f) f.click(); } });
-$('#findRes').addEventListener('click', e=>{ if(e.target.closest('[data-star]')) return; const it=e.target.closest('[data-find]'); if(!it) return;
+$('#findRes').addEventListener('click', e=>{
+  const rm=e.target.closest('[data-rm]'); if(rm){ DR.removeCustom(rm.dataset.rm); return; }
+  const ad=e.target.closest('[data-add]'); if(ad){ const k=ad.dataset.add, sym=ad.dataset.sym;
+    const name = k==='bse' ? sym+' (BSE)' : k==='nifty' ? sym.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/^Bse /,'BSE ') : sym;
+    DR.addCustom({symbol:sym, kind:k, name}); $('#findIn').value=''; renderFind(); return; }
+  if(e.target.closest('[data-star]')) return; const it=e.target.closest('[data-find]'); if(!it) return;
   closeFind(); S.cur=it.dataset.find; if(S.view==='chart') { drawMain(); history.replaceState(null,'',`#chart/${S.cur}/${S.tf}`); } else show('chart'); });
 document.addEventListener('keydown', e=>{ if(e.key==='/' && !$('#finder').classList.contains('on') && e.target.tagName!=='INPUT'){ e.preventDefault(); openFind(); } });
 
@@ -444,6 +466,7 @@ function refreshStars(){
   document.querySelectorAll('[data-star]').forEach(s=>{ const on=DR.isWatched(s.dataset.star); s.classList.toggle('on',on); s.textContent=on?'★':'☆'; });
   const b=$('#watchBtn'); if(b && S.cur){ const on=DR.isWatched(S.cur); b.classList.toggle('on',on); b.innerHTML = on?'★<span class="lbl"> Watching</span>':'☆<span class="lbl"> Watch</span>'; }
 }
+document.addEventListener('click', e=>{ const rm=e.target.closest('#minis [data-rm]'); if(rm && window.DR) DR.removeCustom(rm.dataset.rm); });
 window.addEventListener('watch-changed', ()=>{ refreshStars(); if($('#finder').classList.contains('on')) renderFind(); if(S.view==='watch') drawWatch(); });
 window.addEventListener('drawings-loaded', ()=>{ refreshStars(); if(S.view==='watch') drawWatch(); });
 
@@ -466,7 +489,7 @@ $('#pick').addEventListener('change', e=>{ S.cur=e.target.value; drawMain(); his
 
 (async()=>{
   const [idx, st] = await Promise.all([fetch('data/index.json').then(r=>r.json()), fetch('data/settings.json').then(r=>r.json())]);
-  S.list = idx.indices; S.settings = st; $('#updated').textContent = idx.updated;
+  S.list = idx.indices; S.missing = idx.custom_missing || []; S.settings = st; $('#updated').textContent = idx.updated;
   const grp = (r)=> r.benchmark ? 'Benchmark' : r.daily_tracked ? 'Tracked daily' : 'Monthly only';
   const gs={}; S.list.forEach(r=>(gs[grp(r)]=gs[grp(r)]||[]).push(r));
   $('#pick').innerHTML = ['Benchmark','Tracked daily','Monthly only'].filter(g=>gs[g]).map(g=>`<optgroup label="${g}">`+gs[g].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${r.slug}">${r.name}</option>`).join('')+'</optgroup>').join('');

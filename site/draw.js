@@ -200,7 +200,7 @@ async function load(){
   try { status('…'); const d = await readGist();
     if(d && d.drawings){ const local = DR.data.drawings;          // keep this device's unsynced changes
       for(const s of DR.dirty) d.drawings[s] = local[s] || [];
-      if(DR.dirtyWatch) d.watchlist = DR.data.watchlist;
+      if(DR.dirtyWatch){ d.watchlist = DR.data.watchlist; d.custom = DR.data.custom; }
       DR.data = d; cache(); }
     if(token() && (DR.dirty.size || DR.dirtyWatch)) push();
     status(token() ? 'Synced' : 'This device');
@@ -214,7 +214,7 @@ async function push(){
     let remote = null; try { remote = await readGist(); } catch(e){}
     const merged = remote && remote.drawings ? remote : {version:1, drawings:{}};
     for(const s of DR.dirty) merged.drawings[s] = DR.data.drawings[s] || [];
-    if('watchlist' in DR.data && DR.dirtyWatch) merged.watchlist = DR.data.watchlist;
+    if(DR.dirtyWatch){ merged.watchlist = DR.data.watchlist; merged.custom = DR.data.custom || []; }
     merged.updated = new Date().toISOString();
     const body = JSON.stringify({ description:GIST_DESC, files:{ [FILE]:{ content:JSON.stringify(merged, null, 1) } } });
     const r = DR.gist ? await api('/gists/'+DR.gist, {method:'PATCH', body}) : await api('/gists', {method:'POST', body: JSON.stringify({...JSON.parse(body), public:true})});
@@ -246,6 +246,23 @@ DR.toggleWatch = function(slug){
   if(i>=0) w.splice(i,1); else w.push(slug);
   DR.data.watchlist = w; DR.dirtyWatch = true; save();
   window.dispatchEvent(new Event('watch-changed'));
+};
+// ---------- your own stocks / indices (fetched by the evening update, listed under "Your symbols")
+DR.slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+DR.custom = () => DR.data.custom || [];
+DR.hasKey = () => !!token();
+DR.addCustom = function(c){
+  const list=[...DR.custom()], s=DR.slugOf(c.name);
+  if(!list.some(x=>DR.slugOf(x.name)===s)) list.push({...c, added:today()});
+  DR.data.custom = list;
+  const w=[...DR.watch()]; if(!w.includes(s)) w.push(s); DR.data.watchlist = w;
+  DR.dirtyWatch = true; save(); window.dispatchEvent(new Event('watch-changed'));
+  return s;
+};
+DR.removeCustom = function(slug){
+  DR.data.custom = DR.custom().filter(x=>DR.slugOf(x.name)!==slug);
+  DR.data.watchlist = DR.watch().filter(x=>x!==slug);
+  DR.dirtyWatch = true; save(); window.dispatchEvent(new Event('watch-changed'));
 };
 DR.lines = slug => (DR.data.drawings[slug]||[]).filter(d=>d.type==='hline'||d.type==='hray');
 

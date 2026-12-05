@@ -48,6 +48,12 @@ and "Decision log" sections, then commit and push.
    2026), keyed by index slug (Ex-Bank and Infra & Logistics also under their monthly-list names). Refresh it from the
    Sheet when he updates the Sheet. Shown in a **right-side panel** opened by the
    "ETFs N" button at the top right of the chart header (his request, 4 Dec); tap outside / ✕ / Esc closes it.
+13. **Your own symbols** (5 Dec 2026): in 🔍 search, typing something not on the list offers "＋ Add" as NSE stock/ETF
+   (Yahoo `SYM.NS`), BSE (`SYM.BO`) or, if it starts with Nifty/BSE, a Nifty index (niftyindices, name upper-cased).
+   Saved in the gist under `custom` ([{symbol, kind, name, added}]) and auto-starred. `custom_items()` in `main.py`
+   reads them; `all_items()` includes them; daily run fetches them and runs OTR/PLT/line alerts on them; listed with
+   `custom: true` (kept out of Rotation / all-sectors tiles). `index.json.custom_missing` = ones that found no data
+   (site shows "Not found"). New symbols get data at the next daily (Mon–Fri) or a manual `site` run.
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 
@@ -141,6 +147,7 @@ Second chance if the OTR bottom was missed.
 - 14 Nov 2026 — OTR adopted as trigger 1; Today screen organised by trigger.
 - 17 Nov 2026 — schedule re-registered after it never fired; workflow then edited from Chirag's own GitHub account.
 - 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
+- 5 Dec 2026 — add your own stocks / indices from search (synced, fetched by the evening update, alerts included).
 - 3 Dec 2026 — up to 3 ETFs per index chart (from his ETF sheet); 4 Dec moved into a right-side panel (his idea).
 - 3 Dec 2026 — searchable sector list on the Chart tab (he noticed search was missing).
 - 3 Dec 2026 — watchlist with stars, synced phone+laptop; alerts unchanged (not limited to starred sectors).

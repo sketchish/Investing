@@ -34,8 +34,8 @@ def cfg(name: str) -> list[dict]:
 def all_items() -> list[dict]:
     """Daily list first, then monthly-only indices (same index never listed twice)."""
     seen, out = set(), []
-    for it in cfg("daily.yaml") + cfg("monthly.yaml"):
-        key = it.get("nifty") or it.get("etf") or it["name"]
+    for it in cfg("daily.yaml") + cfg("monthly.yaml") + custom_items():
+        key = it.get("nifty") or it.get("etf") or it.get("yahoo") or it["name"]
         if key not in seen:
             seen.add(key)
             out.append(it)
@@ -214,7 +214,8 @@ def ma_state(df: pd.DataFrame, w: dict) -> dict:
 # ------------------------------------------------------------------ site data
 def build_site() -> None:
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    daily_names = {it["name"] for it in cfg("daily.yaml")}
+    daily_names = {it["name"] for it in cfg("daily.yaml")} | {it["name"] for it in custom_items()}
+    custom_names = {it["name"] for it in custom_items()}
     bench_item = next((it for it in cfg("daily.yaml") if it.get("benchmark")), None)
     bench = candles(bench_item["name"]) if bench_item else None
     wcfg = watch()
@@ -244,6 +245,7 @@ def build_site() -> None:
         listing.append({
             "name": it["name"], "slug": s, "sector": it.get("sector", it.get("group", "")),
             "daily_tracked": it["name"] in daily_names, "source": source_of(it["name"]),
+            "custom": it["name"] in custom_names,
             "etf": it.get("etf"), "last_date": df["date"].iloc[-1].strftime("%Y-%m-%d"), "close": round(last, 2),
             "chg_1d": pct(last, c.iloc[-2] if len(c) > 1 else None),
             "chg_1w": pct(last, c.iloc[-6] if len(c) > 5 else None),
@@ -259,7 +261,9 @@ def build_site() -> None:
             **plt_near(df, wcfg),
             **({} if it.get("benchmark") else strength(df, bench)),
         })
-    json.dump({"updated": datetime.now(IST).strftime("%d %b %Y %H:%M IST"), "indices": listing},
+    have = {x["name"] for x in listing}
+    json.dump({"updated": datetime.now(IST).strftime("%d %b %Y %H:%M IST"), "indices": listing,
+               "custom_missing": [fetch.slug(n) for n in custom_names if n not in have]},
               open(SITE_DATA / "index.json", "w"), indent=0)
     print(f"Site data: {len(listing)} indices")
 
@@ -294,8 +298,14 @@ def run_rules(tf: str, items: list[dict]) -> list[dict]:
 DRAW_DESC = "Investing drawings (sketchish)"
 
 
-def drawings() -> dict:
-    """{slug: [drawing, ...]} from the gist the website saves to. Empty if none yet or GitHub is unreachable."""
+_GIST = None
+
+
+def gist_data() -> dict:
+    """The whole synced file the website saves (drawings, watchlist, your own symbols). {} if unavailable."""
+    global _GIST
+    if _GIST is not None:
+        return _GIST
     import requests
     owner = os.environ.get("GITHUB_REPOSITORY", "sketchish/Investing").split("/")[0]
     hdr = {"Accept": "application/vnd.github+json"}
@@ -303,13 +313,40 @@ def drawings() -> dict:
         gists = requests.get(f"https://api.github.com/users/{owner}/gists?per_page=100", headers=hdr, timeout=20).json()
         g = next((x for x in gists if isinstance(x, dict) and x.get("description") == DRAW_DESC), None)
         if not g:
-            return {}
+            _GIST = {}
+            return _GIST
         f = requests.get(f"https://api.github.com/gists/{g['id']}", headers=hdr, timeout=20).json()["files"]["drawings.json"]
         text = requests.get(f["raw_url"], timeout=20).text if f.get("truncated") else f["content"]
-        return json.loads(text).get("drawings", {}) or {}
-    except Exception as e:  # noqa: BLE001 - drawings must never break the daily run
-        print(f"drawings unavailable: {e}")
-        return {}
+        _GIST = json.loads(text) or {}
+    except Exception as e:  # noqa: BLE001 - the synced file must never break a run
+        print(f"synced file unavailable: {e}")
+        _GIST = {}
+    return _GIST
+
+
+def drawings() -> dict:
+    """{slug: [drawing, ...]} from the gist the website saves to."""
+    return gist_data().get("drawings", {}) or {}
+
+
+def custom_items() -> list[dict]:
+    """Stocks / ETFs / indices Chirag added himself on the website (synced in the gist under "custom")."""
+    out = []
+    for c in gist_data().get("custom", []) or []:
+        sym, kind = str(c.get("symbol", "")).strip(), c.get("kind", "nse")
+        if not sym:
+            continue
+        it = {"name": c.get("name") or sym, "sector": "Your symbols", "custom": True}
+        if kind == "nifty":
+            it["nifty"] = sym.upper()
+        elif kind == "bse":
+            it["yahoo"] = sym.upper() + ".BO"
+        elif kind == "yahoo":
+            it["yahoo"] = sym
+        else:
+            it["yahoo"] = sym.upper() + ".NS"
+        out.append(it)
+    return out
 
 
 def alert_lines(dr: dict) -> dict:
@@ -552,9 +589,10 @@ def mode_daily():
     names = {it["name"] for it in items}
     extra = [it for it in all_items()                   # sectors you drew alert lines on, even if monthly-only
              if fetch.slug(it["name"]) in alert_lines(dr) and it["name"] not in names]
-    res = fetch.run(items + extra)
+    mine = [it for it in custom_items() if it["name"] not in names]   # your own stocks / indices
+    res = fetch.run(items + extra + mine)
     build_site()
-    hits = run_rules("daily", items) + otr_hits(items) + plt_hits(items) + line_hits(dr)
+    hits = run_rules("daily", items) + otr_hits(items + mine) + plt_hits(items + mine) + line_hits(dr)
     failed = [r for r in res if r.error and not r.last]
     today = datetime.now(IST).strftime("%d %b %Y")
     md = f"## Daily sector alerts — {today}\n\n{hits_markdown(hits)}\n\nCharts: {site_link()}\n"
