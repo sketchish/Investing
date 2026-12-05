@@ -226,7 +226,12 @@ def stock_list() -> None:
             r.raise_for_status()
             df = pd.read_csv(io.StringIO(r.text))
             df.columns = [c.strip() for c in df.columns]
-            rows += [[str(a).strip(), str(b).strip()] for a, b in zip(df[sc], df[nc])]
+            low = {c.lower(): c for c in df.columns}
+            scol = low.get(sc.lower()) or next(c for k, c in low.items() if "symbol" in k)
+            ncol = low.get(nc.lower()) or next((c for k, c in low.items() if "name" in k), None) \
+                or next(c for k, c in low.items() if "underlying" in k)
+            print(f"stock list: {url.rsplit('/', 1)[-1]} columns {list(df.columns)} -> {scol} / {ncol}")
+            rows += [[str(a).strip(), str(b).strip()] for a, b in zip(df[scol], df[ncol])]
         except Exception as e:  # noqa: BLE001
             print(f"stock list: {url} failed: {e}")
     if len(rows) > 500:
