@@ -112,7 +112,7 @@ function hit(pt){ const box=$('#priceBox'), W=box.clientWidth-80, H=box.clientHe
 // ---------- interaction
 function onClick(param){
   if(!main || !param.point) return;
-  if(DR.tool==='cursor'){ const id = hit(param.point); if(id || DR.sel){ DR.sel = id; ui(); redraw(); } return; }
+  if(DR.tool==='cursor'){ if(!hit(param.point) && DR.sel){ DR.sel=null; ui(); redraw(); } return; }
   const pt = pointAt(param.point); if(!pt) return;
   if(TWO[DR.tool]){
     if(!DR.pending){ DR.pending=pt; DR.hover=pt; ui(); redraw(); return; }
@@ -149,6 +149,7 @@ const NAMES = { cursor:'Select / move chart', trend:'Trend line', hline:'Horizon
 function btn(id, title, on, extra=''){ return `<button data-dt="${id}" title="${title}" aria-label="${title}" class="${on?'on':''}" ${extra}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[id]||ICON.cloud}</svg></button>`; }
 function ui(){
   const bar=$('#drawBar'); if(!bar) return;
+  const pb=$('#priceBox'); if(pb) pb.style.touchAction = (DR.tool!=='cursor' || DR.sel) ? 'none' : '';   // phone: drag draws/moves instead of scrolling
   const sel = DR.sel && list().find(d=>d.id===DR.sel);
   let h = ['cursor','trend','hline','hray','vline','fib'].map(t=>btn(t, NAMES[t], DR.tool===t)).join('');
   h += '<span class="dsep"></span>' + btn('magnet', 'Magnet: snap to candle high/low/open/close', DR.magnet);
@@ -161,7 +162,7 @@ function ui(){
   bar.innerHTML = h;
   let hint='';
   if(DR.tool!=='cursor') hint = TWO[DR.tool] ? (DR.pending ? `${NAMES[DR.tool]}: tap the second point` : `${NAMES[DR.tool]}: tap the first point`) : `${NAMES[DR.tool]}: tap where to place it`;
-  else if(sel) hint = `${NAMES[sel.type]} selected${(sel.type==='hline'||sel.type==='hray') ? ` at ${fmt(sel.p1.p)} — ${sel.alert===false?'no alert':'emails you when price comes within 1%'}` : ''}`;
+  else if(sel) hint = `Drag to move · drag a ● end to adjust · ${NAMES[sel.type]}${(sel.type==='hline'||sel.type==='hray') ? ` at ${fmt(sel.p1.p)} — ${sel.alert===false?'no alert':'emails you when price comes within 1%'}` : ''}`;
   $('#drawHint').textContent = hint;
 }
 function onBar(e){
@@ -271,18 +272,68 @@ DR.attach = function(){
   if(DR.prim) return;
   DR.prim = new DrawPrim(); main.cs.attachPrimitive(DR.prim);
   main.pc.subscribeCrosshairMove(onMove);
-  // In drawing mode read taps straight from the screen: the chart library drops a tap that comes
-  // soon after the previous one (it waits for a possible double-click).
-  const box=$('#priceBox'); let down=null;
-  box.addEventListener('pointerdown', e=>{ down={x:e.clientX, y:e.clientY, t:Date.now()}; }, true);
-  box.addEventListener('pointerup', e=>{
-    if(!down) return; const r=box.getBoundingClientRect();
-    const moved=Math.hypot(e.clientX-down.x, e.clientY-down.y); down=null;
-    if(moved>8) return;                                        // that was a pan, not a tap
-    const pt={x:e.clientX-r.left, y:e.clientY-r.top};
-    if(pt.x > box.clientWidth-80) return;                      // on the price scale
-    onClick({point:pt});
+  // We read the pointer ourselves: the chart library drops a tap that comes soon after the previous one,
+  // and we need press-and-drag to draw a line and to move one.
+  const box=$('#priceBox'); let down=null, drag=null, saved=null;
+  const local=e=>{ const r=box.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+  const freeze=()=>{ if(saved) return; const o=main.pc.options(); saved={handleScroll:o.handleScroll, handleScale:o.handleScale};
+    main.pc.applyOptions({handleScroll:false, handleScale:false}); };
+  const unfreeze=()=>{ if(saved){ main.pc.applyOptions(saved); saved=null; } };
+  function handleAt(dw, pt){       // which end-point of a drawing is under the finger
+    for(const k of ['p1','p2']){ const p=dw[k]; if(!p) continue; const x=X(p.t), y=Y(p.p);
+      if(x!=null && y!=null && Math.hypot(x-pt.x, y-pt.y) < 16) return k; }
+    return null;
+  }
+  box.addEventListener('pointerdown', e=>{
+    if(e.button>0) return;
+    const pt=local(e); down={...pt, cx:e.clientX, cy:e.clientY};
+    if(pt.x > box.clientWidth-80) return;                        // price scale: let the chart handle it
+    if(DR.tool==='cursor'){
+      const sel = DR.sel && list().find(d=>d.id===DR.sel);
+      const h = sel && handleAt(sel, pt);
+      const id = h ? sel.id : hit(pt);
+      if(!id) return;                                            // empty chart: normal panning
+      const dw=list().find(d=>d.id===id);
+      drag={ id, handle:h, start:pt, orig:JSON.parse(JSON.stringify({p1:dw.p1, p2:dw.p2||null})),
+             l0:main.pc.timeScale().coordinateToLogical(pt.x), pr0:main.cs.coordinateToPrice(pt.y), moved:false };
+      DR.sel=id; freeze(); ui(); redraw();
+    } else if(TWO[DR.tool] && !DR.pending){                       // first point: tap, or press and drag to the second
+      const p=pointAt(pt); if(!p) return;
+      drag={ draw:true, start:pt, moved:false }; DR.pending=p; DR.hover=p; freeze(); ui(); redraw();
+    }
   }, true);
+  window.addEventListener('pointermove', e=>{
+    if(!drag) return; const pt=local(e);
+    if(Math.hypot(pt.x-drag.start.x, pt.y-drag.start.y) > 6) drag.moved=true;
+    if(!drag.moved) return;
+    if(drag.draw){ DR.hover=pointAt(pt); redraw(); return; }
+    const dw=list().find(d=>d.id===drag.id); if(!dw) return;
+    if(drag.handle){ const p=pointAt(pt); if(p) dw[drag.handle]=p; }
+    else {                                                       // move the whole drawing
+      const l=main.pc.timeScale().coordinateToLogical(pt.x), pr=main.cs.coordinateToPrice(pt.y);
+      if(l==null || pr==null) return; const dl=l-drag.l0, dp=pr-drag.pr0;
+      for(const k of ['p1','p2']){ const o=drag.orig[k]; if(!o) continue;
+        dw[k]={ t: fromLogical(toLogical(o.t)+dl), p:+(o.p+dp).toFixed(2) }; }
+    }
+    redraw();
+  });
+  window.addEventListener('pointerup', e=>{
+    const d=drag, dn=down; drag=null; down=null; unfreeze();
+    if(d && d.draw){
+      if(d.moved){ const p=pointAt(local(e)); if(p) return add({type:DR.tool, p1:DR.pending, p2:p}); }
+      ui(); return;                                              // it was a tap: wait for the second tap
+    }
+    if(d){ if(d.moved) changed(); else { ui(); redraw(); } return; }
+    if(!dn || !box.contains(e.target)) return;
+    if(Math.hypot(e.clientX-dn.cx, e.clientY-dn.cy) > 12) return;   // that was a pan, not a tap
+    const pt=local(e); if(pt.x > box.clientWidth-80) return;
+    onClick({point:pt});
+  });
+  window.addEventListener('pointercancel', ()=>{ drag=null; down=null; unfreeze(); });
+  // laptop: show a hand over drawings
+  box.addEventListener('pointermove', e=>{ if(drag || DR.tool!=='cursor') return; const pt=local(e);
+    const sel = DR.sel && list().find(d=>d.id===DR.sel);
+    box.style.cursor = (sel && handleAt(sel,pt)) ? 'move' : hit(pt) ? 'grab' : ''; });
   $('#drawBar').addEventListener('click', onBar);
   ui(); redraw();
 };

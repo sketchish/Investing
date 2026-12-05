@@ -34,15 +34,17 @@ and "Decision log" sections, then commit and push.
 7. **Trigger 2 — PLT (Previous Low Test)** — live (15 Nov 2026).
 9. **Drawing tools** on the Chart tab (3 Dec 2026): trend line, horizontal line, horizontal ray, vertical line, Fib
    retracement, magnet. Code in `site/draw.js` (a Lightweight Charts series primitive; taps read from pointer events
-   because the library drops quick taps). Drawings are stored per index (shared by D/W/M) in a **public GitHub Gist**
+   because the library drops quick taps). Trend/Fib: tap→tap OR press-and-drag. Select a drawing (tap), then drag it
+   to move, or drag a ● end-point to adjust (5 Dec, his bug report). While a tool is active or a drawing is selected,
+   `#priceBox` gets `touch-action:none` and chart panning is frozen so phone drags draw/move instead of scrolling. Drawings are stored per index (shared by D/W/M) in a **public GitHub Gist**
    "Investing drawings (sketchish)" → `drawings.json` `{drawings:{slug:[...]}, watchlist}`. Each device needs a classic
    GitHub token with only the `gist` scope, pasted via the ☁ button (kept in that browser's localStorage).
    Horizontal lines/rays with 🔔 → daily run emails when price comes within 1% (`line_hits` in `main.py`).
 10. **Watchlist** (3 Dec 2026): ☆ on every card and "☆ Watch" on the chart; list of slugs synced in the same gist
    (`watchlist`). Watchlist tab = his starred sectors (120-day mini charts with his lines, OTR/PLT levels) + "Ideas —
    Improving zone". Alerts are NOT limited to the watchlist (he said so).
-11. **Sector search** (3 Dec 2026): the chart's sector picker is a searchable list (🔍 button, `#finder`; `/` opens it on
-   laptop), grouped Your watchlist / Benchmark / Tracked daily / Monthly only, with ☆ in each row.
+11. **Sector search** (3 Dec 2026): searchable list in a **right-side panel** (`#finder`), opened by 🔍 next to "ETFs"
+   (moved there 5 Dec at his request) or by tapping the sector name; `/` opens it on laptop, grouped Your watchlist / Benchmark / Tracked daily / Monthly only, with ☆ in each row.
 12. **ETFs under each index chart** (3 Dec 2026): up to 3 ETFs (#1 pick first) with expense %, fund size, traded/day,
    liquidity warning, TradingView and NSE links. Data = `site/etfs.json`, a snapshot of the Claude Sheet (as of 13 Nov
    2026), keyed by index slug (Ex-Bank and Infra & Logistics also under their monthly-list names). Refresh it from the
@@ -153,6 +155,7 @@ Second chance if the OTR bottom was missed.
 - 14 Nov 2026 — OTR adopted as trigger 1; Today screen organised by trigger.
 - 17 Nov 2026 — schedule re-registered after it never fired; workflow then edited from Chirag's own GitHub account.
 - 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
+- 5 Dec 2026 — drawings can be dragged / ends adjusted; trend line by press-and-drag; search moved to a right panel.
 - 5 Dec 2026 — add your own stocks / indices from search (synced, fetched by the evening update, alerts included).
 - 3 Dec 2026 — up to 3 ETFs per index chart (from his ETF sheet); 4 Dec moved into a right-side panel (his idea).
 - 3 Dec 2026 — searchable sector list on the Chart tab (he noticed search was missing).

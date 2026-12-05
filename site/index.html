@@ -57,7 +57,8 @@
   .tile .n { padding-right:26px; }
   #watchBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
   #watchBtn.on { color:#f5d90a; border-color:#f5d90a66; }
-  #etfBtn { margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  #findBtn { margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 11px; font:inherit; font-size:14px; cursor:pointer; flex:0 0 auto; }
+  #etfBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
   #etfBtn b { color:#4ade80; }
   .mini { position:relative; }
   .mini .hd .star { position:static; padding:0 0 0 8px; }
@@ -66,7 +67,7 @@
   #chartCtl { flex-wrap:nowrap; }
   #pickBtn { min-width:0; flex:0 1 auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   #watchBtn, #etfBtn, #tfSeg { flex:0 0 auto; }
-  @media (max-width:560px){ #watchBtn .lbl { display:none; } #watchBtn, #etfBtn { padding:7px 10px; } }
+  @media (max-width:560px){ #watchBtn .lbl { display:none; } #watchBtn, #etfBtn, #findBtn { padding:7px 9px; } }
   #etfShade { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:40; opacity:0; pointer-events:none; transition:opacity .2s; }
   #etfShade.on { opacity:1; pointer-events:auto; }
   #etfPanel { position:fixed; top:0; right:0; bottom:0; width:min(380px,92vw); background:#0e1117; border-left:1px solid var(--line); z-index:41;
@@ -89,8 +90,11 @@
   .etf .links { display:flex; gap:8px; margin-top:2px; }
   .etf .links a { flex:1; text-align:center; font-size:13px; padding:8px; border-radius:9px; border:1px solid var(--line); color:var(--text); text-decoration:none; }
   #pickBtn { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; max-width:100%; text-align:left; }
-  #finder { position:fixed; inset:0; z-index:50; background:#0e1117; display:none; flex-direction:column; padding:max(12px,env(safe-area-inset-top)) 12px 12px; }
-  #finder.on { display:flex; }
+  #finder { position:fixed; top:0; right:0; bottom:0; width:min(420px,92vw); z-index:51; background:#0e1117; border-left:1px solid var(--line);
+    display:flex; flex-direction:column; padding:calc(12px + env(safe-area-inset-top)) 12px 12px; transform:translateX(100%); transition:transform .22s ease; }
+  #finder.on { transform:none; }
+  #findShade { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; opacity:0; pointer-events:none; transition:opacity .2s; }
+  #findShade.on { opacity:1; pointer-events:auto; }
   #finder .top { display:flex; gap:8px; max-width:760px; width:100%; margin:0 auto; }
   #finder input { flex:1; background:var(--panel); color:var(--text); border:1px solid #4c8dff; border-radius:10px; padding:11px 12px; font:inherit; font-size:16px; }
   #finder .x { background:none; border:0; color:var(--text); font-size:15px; cursor:pointer; padding:0 6px; }
@@ -137,10 +141,11 @@
   </div>
   <div class="row" id="chartCtl" style="margin-top:8px;display:none">
     <select id="pick" aria-label="Choose index" style="display:none"></select>
-    <button id="pickBtn" aria-label="Choose sector"><span style="opacity:.6">🔍</span> <span id="pickName">Choose sector</span></button>
+    <button id="pickBtn" aria-label="Choose sector"><span id="pickName">Choose sector</span> <span style="opacity:.6">▾</span></button>
     <button id="watchBtn" title="Add to / remove from your watchlist">☆<span class="lbl"> Watch</span></button>
     <div class="seg" id="tfSeg"><button data-tf="daily" class="on">D</button><button data-tf="weekly">W</button><button data-tf="monthly">M</button></div>
   
+    <button id="findBtn" title="Search sectors, stocks and ETFs" aria-label="Search">🔍</button>
     <button id="etfBtn" title="ETFs that track this index">ETFs</button>
   </div>
   <div id="chartTools" style="display:none;margin-top:8px"><div id="drawBar"></div><div id="drawHint"></div></div>
@@ -186,6 +191,7 @@
   <div class="ph"><b id="etfTitle">ETFs</b><button class="x" id="etfX" aria-label="Close">✕</button></div>
   <div id="etfBox"></div>
 </aside>
+<div id="findShade"></div>
 <div id="finder" role="dialog" aria-label="Find a sector">
   <div class="top"><input id="findIn" type="search" placeholder="Search sectors, stocks or ETFs, e.g. bank, tata motors, gold" autocomplete="off"><button class="x" id="findX">Close</button></div>
   <div class="res" id="findRes"></div>
@@ -416,7 +422,7 @@ async function drawEtfs(){
 }
 
 function etfPanel(on){ $('#etfPanel').classList.toggle('on',on); $('#etfShade').classList.toggle('on',on); }
-$('#etfBtn').addEventListener('click', ()=>etfPanel(!$('#etfPanel').classList.contains('on')));
+$('#etfBtn').addEventListener('click', ()=>{ closeFind(); etfPanel(!$('#etfPanel').classList.contains('on')); });
 $('#etfX').addEventListener('click', ()=>etfPanel(false));
 $('#etfShade').addEventListener('click', ()=>etfPanel(false));
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') etfPanel(false); });
@@ -462,10 +468,13 @@ function stockHits(words){
   out.sort((a,b)=>(a[0]===q?-2:a[0].startsWith(q)?-1:0)-(b[0]===q?-2:b[0].startsWith(q)?-1:0) || a[0].localeCompare(b[0]));
   return out.slice(0,10);
 }
+function findOn(on){ $('#finder').classList.toggle('on',on); $('#findShade').classList.toggle('on',on); }
 function openFind(){
-  if(!STOCKS) fetch('data/stocks.json').then(r=>r.ok?r.json():[]).then(d=>{ STOCKS=d; if($('#finder').classList.contains('on')) renderFind(); }).catch(()=>{ STOCKS=[]; }); $('#finder').classList.add('on'); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
-function closeFind(){ $('#finder').classList.remove('on'); }
+  if(!STOCKS) fetch('data/stocks.json').then(r=>r.ok?r.json():[]).then(d=>{ STOCKS=d; if($('#finder').classList.contains('on')) renderFind(); }).catch(()=>{ STOCKS=[]; }); if(window.etfPanel) etfPanel(false); findOn(true); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
+function closeFind(){ findOn(false); $('#findIn').blur(); }
 $('#pickBtn').addEventListener('click', openFind);
+$('#findBtn').addEventListener('click', ()=> $('#finder').classList.contains('on') ? closeFind() : openFind());
+$('#findShade').addEventListener('click', closeFind);
 $('#findX').addEventListener('click', closeFind);
 $('#findIn').addEventListener('input', renderFind);
 $('#findIn').addEventListener('keydown', e=>{ if(e.key==='Escape') closeFind(); if(e.key==='Enter'){ const f=$('#findRes [data-find]'); if(f) f.click(); } });
