@@ -54,6 +54,8 @@ and "Decision log" sections, then commit and push.
    reads them; `all_items()` includes them; daily run fetches them and runs OTR/PLT/line alerts on them; listed with
    `custom: true` (kept out of Rotation / all-sectors tiles). `index.json.custom_missing` = ones that found no data
    (site shows "Not found"). New symbols get data at the next daily (Mon–Fri) or a manual `site` run.
+   Search also lists all NSE stocks & ETFs by symbol or company name (`stock_list()` downloads NSE's EQUITY_L.csv +
+   eq_etfseclist.csv on each build → `data/nse_symbols.json` → `site/data/stocks.json`); tap one to add it.
 8. Today screen = one section per named trigger (`TRIGGERS` array in `site/index.html`), big readable cards;
    all sectors hidden behind "Show all sectors".
 

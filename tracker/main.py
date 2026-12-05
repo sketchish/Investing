@@ -212,8 +212,32 @@ def ma_state(df: pd.DataFrame, w: dict) -> dict:
     return out
 
 # ------------------------------------------------------------------ site data
+def stock_list() -> None:
+    """All NSE-listed stocks and ETFs (symbol + company name) for the website's search. Kept in data/ so a
+    failed download keeps yesterday's list."""
+    import io
+    import requests
+    out_path, rows = ROOT / "data" / "nse_symbols.json", []
+    srcs = [("https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv", "SYMBOL", "NAME OF COMPANY"),
+            ("https://nsearchives.nseindia.com/content/equities/eq_etfseclist.csv", "Symbol", "Security Name")]
+    for url, sc, nc in srcs:
+        try:
+            r = requests.get(url, headers={"User-Agent": fetch.UA}, timeout=30)
+            r.raise_for_status()
+            df = pd.read_csv(io.StringIO(r.text))
+            df.columns = [c.strip() for c in df.columns]
+            rows += [[str(a).strip(), str(b).strip()] for a, b in zip(df[sc], df[nc])]
+        except Exception as e:  # noqa: BLE001
+            print(f"stock list: {url} failed: {e}")
+    if len(rows) > 500:
+        json.dump(sorted({r[0]: r for r in rows}.values()), open(out_path, "w"), separators=(",", ":"))
+    if out_path.exists():
+        (SITE_DATA / "stocks.json").write_text(out_path.read_text())
+
+
 def build_site() -> None:
     SITE_DATA.mkdir(parents=True, exist_ok=True)
+    stock_list()
     daily_names = {it["name"] for it in cfg("daily.yaml")} | {it["name"] for it in custom_items()}
     custom_names = {it["name"] for it in custom_items()}
     bench_item = next((it for it in cfg("daily.yaml") if it.get("benchmark")), None)

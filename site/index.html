@@ -187,7 +187,7 @@
   <div id="etfBox"></div>
 </aside>
 <div id="finder" role="dialog" aria-label="Find a sector">
-  <div class="top"><input id="findIn" type="search" placeholder="Search sectors, e.g. bank, pharma, IT, gold" autocomplete="off"><button class="x" id="findX">Close</button></div>
+  <div class="top"><input id="findIn" type="search" placeholder="Search sectors, stocks or ETFs, e.g. bank, tata motors, gold" autocomplete="off"><button class="x" id="findX">Close</button></div>
   <div class="res" id="findRes"></div>
 </div>
 <nav>
@@ -445,9 +445,25 @@ function renderFind(){
   const pend = pendingCustom().filter(c=>!words.length || words.every(w=>(c.name+' '+c.symbol).toLowerCase().includes(w)));
   const pendHtml = pend.length ? `<div class="g">Your symbols — waiting for data</div>`+pend.map(c=>`<div class="it"><span>${c.name}<br><span class="muted" style="font-size:12px">${pendingNote(c)}</span></span><span class="r"><button class="rm" data-rm="${c.slug}" title="Remove">✕</button></span></div>`).join('') : '';
   const exact = S.list.some(r=>r.name.toLowerCase()===q) || pend.some(c=>c.name.toLowerCase()===q);
-  $('#findRes').innerHTML = pendHtml + (html || (q?'<p class="muted" style="padding:10px">Not in your list yet.</p>':'')) + (exact?'':addRow(q));
+  const st = stockHits(words);
+  const stHtml = st.length ? `<div class="g">NSE stocks &amp; ETFs — tap to add</div>`+st.map(([sym,name])=>`<div class="it add" data-add="nse" data-sym="${sym}"><span>＋ <b>${sym}</b><br><span class="muted" style="font-size:12px">${name}</span></span></div>`).join('') : '';
+  $('#findRes').innerHTML = pendHtml + (html || (q && !st.length?'<p class="muted" style="padding:10px">Not in your list yet.</p>':'')) + stHtml + (exact||st.some(s=>s[0]===q.toUpperCase().replace(/\s+/g,''))?'':addRow(q));
 }
-function openFind(){ $('#finder').classList.add('on'); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
+let STOCKS=null;
+function stockHits(words){
+  if(!STOCKS || !words.length || words.join('').length<2) return [];
+  const have=new Set([...S.list.map(r=>r.slug), ...pendingCustom().map(c=>c.slug)]);
+  const W=words.map(w=>w.toUpperCase()), out=[], seen=new Set();
+  for(const [sym,name] of STOCKS){
+    const hay=(sym+' '+name).toUpperCase();
+    if(W.every(w=>hay.includes(w)) && !have.has(DR.slugOf(sym)) && !seen.has(sym)){ seen.add(sym); out.push([sym,name]); }
+  }
+  const q=W.join('');                              // exact / starting symbol first
+  out.sort((a,b)=>(a[0]===q?-2:a[0].startsWith(q)?-1:0)-(b[0]===q?-2:b[0].startsWith(q)?-1:0) || a[0].localeCompare(b[0]));
+  return out.slice(0,10);
+}
+function openFind(){
+  if(!STOCKS) fetch('data/stocks.json').then(r=>r.ok?r.json():[]).then(d=>{ STOCKS=d; if($('#finder').classList.contains('on')) renderFind(); }).catch(()=>{ STOCKS=[]; }); $('#finder').classList.add('on'); $('#findIn').value=''; renderFind(); setTimeout(()=>$('#findIn').focus(),50); }
 function closeFind(){ $('#finder').classList.remove('on'); }
 $('#pickBtn').addEventListener('click', openFind);
 $('#findX').addEventListener('click', closeFind);
