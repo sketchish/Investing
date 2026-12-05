@@ -231,7 +231,11 @@ def stock_list() -> None:
             ncol = low.get(nc.lower()) or next((c for k, c in low.items() if "name" in k), None) \
                 or next(c for k, c in low.items() if "underlying" in k)
             print(f"stock list: {url.rsplit('/', 1)[-1]} columns {list(df.columns)} -> {scol} / {ncol}")
-            rows += [[str(a).strip(), str(b).strip()] for a, b in zip(df[scol], df[ncol])]
+            und = low.get("underlying asset")
+            if und:   # ETFs: NSE's names are codes, so show what the ETF tracks
+                rows += [[str(a).strip(), f"ETF · {str(u).strip()} ({str(b).strip()})"] for a, u, b in zip(df[scol], df[und], df[ncol])]
+            else:
+                rows += [[str(a).strip(), str(b).strip()] for a, b in zip(df[scol], df[ncol])]
         except Exception as e:  # noqa: BLE001
             print(f"stock list: {url} failed: {e}")
     if len(rows) > 500:
