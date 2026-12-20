@@ -78,13 +78,15 @@
   #etfBox { overflow-y:auto; flex:1; }
   .etfs { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
   .etf { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; }
-  .etf.best { border-color:#22a06b; }
   .etf .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
   .etf .sym { font-size:18px; font-weight:700; }
   .etf .rk { font-size:11px; padding:2px 7px; border-radius:20px; background:#262b36; color:var(--muted); white-space:nowrap; }
-  .etf.best .rk { background:#22a06b33; color:#4ade80; }
   .etf .nm { font-size:13px; color:var(--muted); }
-  .etf .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; font-size:12px; color:var(--muted); }
+  @media (max-width:520px){ .etf .facts { grid-template-columns:repeat(2,1fr) !important; row-gap:8px !important; } }
+  .esort { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--muted); margin-top:10px; }
+  .esort button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:20px; padding:5px 11px; font:inherit; font-size:13px; cursor:pointer; }
+  .esort button.on { background:#2b3a5c; border-color:#4c8dff; color:#fff; }
+  .etf .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; font-size:12px; color:var(--muted); }
   .etf .facts b { display:block; font-size:15px; color:var(--text); }
   .etf .warn { font-size:12px; color:#f5a524; }
   .etf .links { display:flex; gap:8px; margin-top:2px; }
@@ -405,21 +407,26 @@ async function drawWatch(){
 }
 // ---------- ETFs that track the index on screen (from the ETF sheet)
 let ETFS=null;
+let ETF_SORT='aum';
+const ETF_SORTS={aum:['Fund size',(a,b)=>(b.aum??-1)-(a.aum??-1)], expense:['Cost',(a,b)=>(a.expense??99)-(b.expense??99)],
+  traded:['Traded / day',(a,b)=>(b.traded??-1)-(a.traded??-1)], tracking:['Tracking error',(a,b)=>(a.tracking??99)-(b.tracking??99)]};
 async function drawEtfs(){
   const box=$('#etfBox'); if(!box) return;
   if(!ETFS){ try{ ETFS=await (await fetch('etfs.json')).json(); }catch(e){ ETFS={etfs:{}}; } }
-  const list=(ETFS.etfs[S.cur]||[]).slice(0,3), r=S.list.find(x=>x.slug===S.cur);
+  const r=S.list.find(x=>x.slug===S.cur), list=[...(ETFS.etfs[S.cur]||[])].sort(ETF_SORTS[ETF_SORT][1]);
   $('#etfBtn').innerHTML = list.length ? `ETFs <b>${list.length}</b>` : 'ETFs';
   if(!list.length){ $('#etfTitle').textContent='ETFs'; box.innerHTML=`<p class="muted">No ETF tracks ${r?r.name:'this index'} yet, so it can't be bought as one fund.</p>`; return; }
   const n=v=>v==null?'–':v.toLocaleString('en-IN',{maximumFractionDigits:2});
-  $('#etfTitle').textContent = `ETFs to buy ${r?r.name:''}`;
-  box.innerHTML = `<p class="muted" style="margin:4px 0 0">Up to 3, liquid first, then cheapest. Figures as of ${ETFS.as_of}; check the fund's factsheet before buying.</p><div class="etfs">`+
-    list.map((e,i)=>`<div class="etf${i===0?' best':''}"><div class="top"><span class="sym">${e.symbol}</span><span class="rk">${i===0?'#1 pick':'#'+(i+1)}</span></div>
+  $('#etfTitle').textContent = `${list.length} ETF${list.length>1?'s':''} tracking ${r?r.name:''}`;
+  box.innerHTML = `<p class="muted" style="margin:4px 0 0">All ETFs that track this index. Figures from Groww as of ${ETFS.as_of}; check the fund's factsheet before buying.</p>
+    <div class="esort">Sort: ${Object.entries(ETF_SORTS).map(([k,[l]])=>`<button data-esort="${k}" class="${k===ETF_SORT?'on':''}">${l}</button>`).join('')}</div><div class="etfs">`+
+    list.map(e=>`<div class="etf"><div class="top"><span class="sym">${e.symbol}</span></div>
       <div class="nm">${e.name}</div>
-      <div class="facts"><span><b>${n(e.expense)}%</b>Expense / yr</span><span><b>₹${n(e.aum)} Cr</b>Fund size</span><span><b>₹${n(e.traded)} Cr</b>Traded / day</span></div>
-      ${e.note?`<div class="warn">⚠ ${e.note}</div>`:''}
+      <div class="facts"><span><b>${n(e.expense)}%</b>Expense / yr</span><span><b>₹${n(e.aum)} Cr</b>Fund size</span><span><b>₹${n(e.traded)} Cr</b>Traded / day</span><span><b>${e.tracking==null?'–':n(e.tracking)+'%'}</b>Tracking err.</span></div>
+      ${e.traded!=null && e.traded<0.5?'<div class="warn">⚠ Thin trading that day — use limit orders</div>':''}
       <div class="links"><a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">TradingView ↗</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">NSE ↗</a></div></div>`).join('')+`</div>`;
 }
+$('#etfBox').addEventListener('click', ev=>{ const b=ev.target.closest('[data-esort]'); if(b){ ETF_SORT=b.dataset.esort; drawEtfs(); } });
 
 function etfPanel(on){ $('#etfPanel').classList.toggle('on',on); $('#etfShade').classList.toggle('on',on); }
 $('#etfBtn').addEventListener('click', ()=>{ closeFind(); etfPanel(!$('#etfPanel').classList.contains('on')); });

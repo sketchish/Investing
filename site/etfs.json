@@ -1,838 +1,1649 @@
 {
-"as_of": "13 Nov 2026",
-"source": "Your ETF sheet (Groww ETF screener / NSE)",
+"as_of": "20 Dec 2026",
+"source": "Groww ETF screener (fund size, expense ratio, tracking error); traded = that day's value",
 "etfs": {
-"nifty-bank": [
+"silver-domestic": [
 {
-"symbol": "BANKBEES",
-"name": "Nippon India ETF Nifty Bank BeES",
-"expense": 0.21,
-"aum": 8002,
-"traded": 68.9,
-"tracking": 0.03,
-"note": null
+"symbol": "SILVERBEES",
+"name": "Nippon India Silver ETF",
+"expense": 0.49,
+"aum": 27349.0,
+"traded": 254.25,
+"tracking": 0.76
 },
 {
-"symbol": "BANKNIFTY1",
-"name": "Kotak Nifty Bank ETF",
-"expense": 0.17,
-"aum": 4147,
-"traded": 53.18,
-"tracking": 0.04,
-"note": null
+"symbol": "SILVERIETF",
+"name": "ICICI Prudential Silver ETF",
+"expense": 0.34,
+"aum": 11600.0,
+"traded": 22.92,
+"tracking": 0.5
 },
 {
-"symbol": "BANKIETF",
-"name": "ICICI Prudential Nifty Bank ETF",
-"expense": 0.17,
-"aum": 2423,
-"traded": 11.1,
-"tracking": 0.03,
-"note": null
-}
-],
-"bse-top-10-banks": [
-{
-"symbol": "BANK10ADD",
-"name": "DSP BSE Top 10 Banks ETF",
-"expense": 0.18,
-"aum": 448,
-"traded": 0.39,
-"tracking": 0.12,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-private-bank": [
-{
-"symbol": "PVTBANIETF",
-"name": "ICICI Prudential Nifty Private Bank ETF",
-"expense": 0.18,
-"aum": 4440,
-"traded": 18.73,
-"tracking": 0.02,
-"note": null
-},
-{
-"symbol": "SBIPVTBNK",
-"name": "SBI Nifty Private Bank ETF",
-"expense": 0.19,
-"aum": 1649,
-"traded": 0.77,
-"tracking": 0.02,
-"note": null
-},
-{
-"symbol": "HDFCPVTBAN",
-"name": "HDFC NIFTY Private Bank ETF",
-"expense": 0.17,
-"aum": 488,
-"traded": 0.42,
-"tracking": 0.02,
-"note": "Thin market – use limit orders"
-}
-],
-"bse-midsmall-private-banks": [
-{
-"symbol": "MIDBANKADD",
-"name": "DSP BSE MidSmall Private Banks ETF",
-"expense": 0.52,
-"aum": 85,
-"traded": 0.03,
-"tracking": 0.05,
-"note": "Very thin market – trades rarely, use limit orders"
-}
-],
-"nifty-psu-bank": [
-{
-"symbol": "PSUBANKADD",
-"name": "DSP Nifty PSU Bank ETF",
-"expense": 0.16,
-"aum": 1411,
-"traded": 0.8,
-"tracking": 0.06,
-"note": null
-},
-{
-"symbol": "PSUBNKIETF",
-"name": "ICICI Prudential Nifty PSU Bank ETF",
-"expense": 0.41,
-"aum": 119,
-"traded": 2.5,
-"tracking": 0.08,
-"note": null
-},
-{
-"symbol": "PSUBNKBEES",
-"name": "Nippon India ETF Nifty PSU Bank BeES",
-"expense": 0.51,
-"aum": 3945,
-"traded": 29.08,
-"tracking": 0.08,
-"note": null
-}
-],
-"bse-psu-bank": [
-{
-"symbol": "SBIPSUBNK",
-"name": "SBI BSE PSU Bank ETF",
+"symbol": "HDFCSILVER",
+"name": "HDFC Silver ETF",
 "expense": 0.42,
-"aum": 115,
-"traded": 0.35,
-"tracking": 0.09,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-financial-services": [
-{
-"symbol": "BFSI",
-"name": "Mirae Asset Nifty Financial Services ETF",
-"expense": 0.2,
-"aum": 368,
-"traded": 1.17,
-"tracking": 0.06,
-"note": null
-}
-],
-"nifty-fin-services-ex-bank": [
-{
-"symbol": "FINIETF",
-"name": "ICICI Pru Nifty Financial Services Ex-Bank ETF",
-"expense": 0.21,
-"aum": 193,
-"traded": 2.69,
-"tracking": 0.03,
-"note": null
-}
-],
-"nifty-financial-services-ex-bank": [
-{
-"symbol": "FINIETF",
-"name": "ICICI Pru Nifty Financial Services Ex-Bank ETF",
-"expense": 0.21,
-"aum": 193,
-"traded": 2.69,
-"tracking": 0.03,
-"note": null
-}
-],
-"nifty-capital-markets": [
-{
-"symbol": "MOCAPITAL",
-"name": "Motilal Oswal Nifty Capital Market ETF",
-"expense": 1.02,
-"aum": 340,
-"traded": 12.48,
-"tracking": 0.04,
-"note": null
+"aum": 5709.0,
+"traded": 26.37,
+"tracking": 0.92
 },
 {
-"symbol": "GROWWCAPM",
-"name": "Groww Nifty Capital Markets ETF",
+"symbol": "SBISILVER",
+"name": "SBI SILVER ETF",
+"expense": 0.35,
+"aum": 4476.0,
+"traded": 9.56,
+"tracking": 0.92
+},
+{
+"symbol": "TATSILV",
+"name": "Tata Silver Exchange Traded Fund",
+"expense": 0.39,
+"aum": 4127.0,
+"traded": 39.06,
+"tracking": 1.32
+},
+{
+"symbol": "SILVER1",
+"name": "Kotak Silver ETF",
+"expense": 0.35,
+"aum": 2787.0,
+"traded": 9.22,
+"tracking": 0.6
+},
+{
+"symbol": "SILVER",
+"name": "Aditya Birla Sun Life Silver ETF",
+"expense": 0.3,
+"aum": 2160.0,
+"traded": 12.05,
+"tracking": 0.7
+},
+{
+"symbol": "SILVERAXIS",
+"name": "Axis Silver ETF",
+"expense": 0.36,
+"aum": 1492.0,
+"traded": 4.63,
+"tracking": 0.92
+},
+{
+"symbol": "ESILVER",
+"name": "Edelweiss Silver ETF",
+"expense": 0.42,
+"aum": 1303.0,
+"traded": 0.54,
+"tracking": 1.3
+},
+{
+"symbol": "SILVERBETA",
+"name": "UTI SILVER ETF",
+"expense": 0.5,
+"aum": 1159.0,
+"traded": 3.46,
+"tracking": 0.83
+},
+{
+"symbol": "SILVERADD",
+"name": "DSP Silver ETF",
+"expense": 0.34,
+"aum": 1037.0,
+"traded": 1.7,
+"tracking": 0.52
+},
+{
+"symbol": "SILVERAG",
+"name": "Mirae Asset Silver ETF",
+"expense": 0.3,
+"aum": 958.0,
+"traded": 2.62,
+"tracking": 0.83
+},
+{
+"symbol": "SILVERCASE",
+"name": "Zerodha Silver ETF",
+"expense": 0.33,
+"aum": 906.0,
+"traded": 9.58,
+"tracking": 1.32
+},
+{
+"symbol": "MOSILVER",
+"name": "Motilal Oswal Silver ETF",
+"expense": 0.5,
+"aum": 762.0,
+"traded": 0.46,
+"tracking": 1.14
+},
+{
+"symbol": "GROWWSLVR",
+"name": "Groww Silver ETF",
+"expense": 0.45,
+"aum": 231.0,
+"traded": 2.4,
+"tracking": 1.03
+},
+{
+"symbol": "SILVERBND",
+"name": "Bandhan Silver ETF",
+"expense": 0.38,
+"aum": 199.0,
+"traded": 0.24,
+"tracking": 1.79
+},
+{
+"symbol": "SILVER001",
+"name": "Quant Silver ETF",
+"expense": 0.6,
+"aum": 185.0,
+"traded": 0.06,
+"tracking": null
+},
+{
+"symbol": "IVZSILVER",
+"name": "Invesco India Silver ETF",
+"expense": 0.35,
+"aum": 53.0,
+"traded": 0.29,
+"tracking": null
+},
+{
+"symbol": "AONESILVER",
+"name": "Angel One Silver ETF",
+"expense": 0.35,
+"aum": 35.0,
+"traded": 0.41,
+"tracking": 1.51
+},
+{
+"symbol": "SILVER360",
+"name": "360 ONE Silver ETF",
+"expense": 0.39,
+"aum": 33.0,
+"traded": 0.12,
+"tracking": 3.74
+}
+],
+"gold-domestic": [
+{
+"symbol": "GOLDBEES",
+"name": "Nippon India ETF Gold BeES",
+"expense": 0.69,
+"aum": 53481.0,
+"traded": 224.55,
+"tracking": 0.41
+},
+{
+"symbol": "GOLDIETF",
+"name": "ICICI Prudential Gold ETF",
+"expense": 0.42,
+"aum": 25896.0,
+"traded": 40.07,
+"tracking": 0.45
+},
+{
+"symbol": "SBIGOLD",
+"name": "SBI Gold Exchange Traded Scheme - Growth Option",
+"expense": 0.55,
+"aum": 23207.0,
+"traded": 22.67,
+"tracking": 0.42
+},
+{
+"symbol": "HDFCGOLD",
+"name": "HDFC Gold Exchange Traded Fund",
+"expense": 0.5,
+"aum": 20667.0,
+"traded": 25.37,
+"tracking": 0.38
+},
+{
+"symbol": "GOLD1",
+"name": "Kotak Gold Exchange Traded Fund",
+"expense": 0.52,
+"aum": 12662.0,
+"traded": 24.49,
+"tracking": 0.45
+},
+{
+"symbol": "TATAGOLD",
+"name": "Tata Gold Exchange Traded Fund",
+"expense": 0.33,
+"aum": 5973.0,
+"traded": 131.1,
+"tracking": 0.65
+},
+{
+"symbol": "GOLDAXIS",
+"name": "Axis Mutual Fund - Axis Gold Exchange Traded Fund",
+"expense": 0.3,
+"aum": 4738.0,
+"traded": 2.27,
+"tracking": 0.75
+},
+{
+"symbol": "GOLDBETA",
+"name": "UTI Mutual Fund - UTI Gold Exchange Traded Fund",
+"expense": 0.5,
+"aum": 3836.0,
+"traded": 9.83,
+"tracking": 0.28
+},
+{
+"symbol": "GOLDETF",
+"name": "Mirae Asset Gold ETF",
+"expense": 0.3,
+"aum": 3152.0,
+"traded": 10.29,
+"tracking": 0.56
+},
+{
+"symbol": "GOLDADD",
+"name": "DSP Gold ETF",
+"expense": 0.38,
+"aum": 2944.0,
+"traded": 1.31,
+"tracking": 0.49
+},
+{
+"symbol": "BSLGOLDETF",
+"name": "Birla Sun Life Gold ETF",
+"expense": 0.37,
+"aum": 2640.0,
+"traded": 1.58,
+"tracking": 0.42
+},
+{
+"symbol": "GOLDCASE",
+"name": "Zerodha Gold ETF",
+"expense": 0.3,
+"aum": 2354.0,
+"traded": 10.9,
+"tracking": 0.55
+},
+{
+"symbol": "MOGOLD",
+"name": "Motilal Oswal Gold ETF",
+"expense": 0.5,
+"aum": 1593.0,
+"traded": 0.08,
+"tracking": 0.67
+},
+{
+"symbol": "EGOLD",
+"name": "Edelweiss Gold ETF",
+"expense": 0.42,
+"aum": 1484.0,
+"traded": 0.45,
+"tracking": 1.14
+},
+{
+"symbol": "LICMFGOLD",
+"name": "LIC MF Gold ETF",
+"expense": 0.38,
+"aum": 1221.0,
+"traded": 0.36,
+"tracking": 0.46
+},
+{
+"symbol": "HSBCGOLD",
+"name": "HSBC Gold ETF",
 "expense": 0.53,
-"aum": 51,
-"traded": 0.68,
-"tracking": 0.06,
-"note": "Thin market – use limit orders"
-}
-],
-"bse-insurance": [
+"aum": 662.0,
+"traded": 0.16,
+"tracking": 1.91
+},
 {
-"symbol": "INSUREIETF",
-"name": "ICICI Prudential BSE Insurance ETF",
-"expense": 0.72,
-"aum": 91,
-"traded": 0.81,
-"tracking": null,
-"note": "Thin market – use limit orders"
-}
-],
-"bse-capital-markets-insurance": [
+"symbol": "QGOLDHALF",
+"name": "Quantum Gold Fund - Exchange Traded Fund (ETF)",
+"expense": 0.52,
+"aum": 659.0,
+"traded": 0.48,
+"tracking": 0.29
+},
 {
-"symbol": "ECAPINSURE",
-"name": "Edelweiss BSE Capital Markets & Insurance ETF",
-"expense": 0.57,
-"aum": 13,
-"traded": 0.19,
-"tracking": null,
-"note": "Very small fund; Thin market – use limit orders"
+"symbol": "IVZINGOLD",
+"name": "Invesco India Gold ETF",
+"expense": 0.42,
+"aum": 656.0,
+"traded": 0.22,
+"tracking": 0.34
+},
+{
+"symbol": "GROWWGOLD",
+"name": "Groww Gold ETF",
+"expense": 0.6,
+"aum": 420.0,
+"traded": 1.72,
+"tracking": 0.57
+},
+{
+"symbol": "BBNPPGOLD",
+"name": "Baroda BNP Paribas Gold ETF",
+"expense": 0.5,
+"aum": 270.0,
+"traded": 0.01,
+"tracking": 0.51
+},
+{
+"symbol": "UNIONGOLD",
+"name": "Union Gold ETF",
+"expense": 0.42,
+"aum": 243.0,
+"traded": 0.07,
+"tracking": 0.77
+},
+{
+"symbol": "GOLDBND",
+"name": "Bandhan Gold ETF",
+"expense": 0.38,
+"aum": 156.0,
+"traded": 0.06,
+"tracking": 1.15
+},
+{
+"symbol": "GOLD360",
+"name": "360 ONE Gold ETF a scheme under 360 ONE Mutual Fund",
+"expense": 0.4,
+"aum": 117.0,
+"traded": 0.07,
+"tracking": 2.15
+},
+{
+"symbol": "AONEGOLD",
+"name": "Angel One Gold ETF",
+"expense": 0.3,
+"aum": 79.0,
+"traded": 0.14,
+"tracking": 0.69
+},
+{
+"symbol": "TWCGOLDETF",
+"name": "The Wealth Company Gold ETF",
+"expense": 0.29,
+"aum": 29.0,
+"traded": 0.03,
+"tracking": null
 }
 ],
 "nifty-it": [
 {
 "symbol": "ITBEES",
 "name": "Nippon India ETF Nifty IT",
-"expense": 0.28,
-"aum": 3782,
-"traded": 33.83,
-"tracking": 0.07,
-"note": null
+"expense": 0.19,
+"aum": 3711.0,
+"traded": 26.34,
+"tracking": 0.07
 },
 {
 "symbol": "ITIETF",
 "name": "ICICI Prudential Nifty IT ETF",
-"expense": 0.27,
-"aum": 597,
-"traded": 0.95,
-"tracking": 0.06,
-"note": null
+"expense": 0.17,
+"aum": 557.0,
+"traded": 2.43,
+"tracking": 0.06
 },
 {
 "symbol": "IT",
 "name": "Kotak Nifty IT ETF",
-"expense": 0.15,
-"aum": 337,
-"traded": 0.49,
-"tracking": 0.2,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-india-digital": [
-{
-"symbol": "TNIDETF",
-"name": "Tata Nifty India Digital ETF",
-"expense": 0.5,
-"aum": 184,
-"traded": 3.57,
-"tracking": 0.27,
-"note": null
-}
-],
-"nifty-india-internet": [
-{
-"symbol": "GROWWNET",
-"name": "Groww Nifty India Internet ETF",
-"expense": 0.46,
-"aum": 40,
-"traded": 1.06,
-"tracking": 0.05,
-"note": "Thin market – use limit orders"
+"expense": 0.08,
+"aum": 303.0,
+"traded": 2.97,
+"tracking": 0.2
 },
 {
-"symbol": "INTERNET",
-"name": "Mirae Asset Nifty India Internet ETF",
-"expense": 0.47,
-"aum": 34,
-"traded": 0.3,
-"tracking": 0.35,
-"note": "Thin market – use limit orders"
+"symbol": "ITADD",
+"name": "DSP Nifty IT ETF",
+"expense": 0.17,
+"aum": 203.0,
+"traded": 0.04,
+"tracking": 0.27
+},
+{
+"symbol": "ITETF",
+"name": "Mirae Asset Nifty IT ETF",
+"expense": 0.09,
+"aum": 105.0,
+"traded": 0.66,
+"tracking": 0.06
+},
+{
+"symbol": "HDFCNIFIT",
+"name": "HDFC NIFTY IT ETF",
+"expense": 0.17,
+"aum": 79.0,
+"traded": 0.58,
+"tracking": 0.05
+},
+{
+"symbol": "SBIIT",
+"name": "SBI Nifty IT ETF",
+"expense": 0.17,
+"aum": 78.0,
+"traded": 0.17,
+"tracking": 0.06
+},
+{
+"symbol": "ITAXIS",
+"name": "Axis NIFTY IT ETF",
+"expense": 0.31,
+"aum": 59.0,
+"traded": 0.08,
+"tracking": 0.08
+},
+{
+"symbol": "TECH",
+"name": "Aditya Birla Sun Life Nifty IT ETF",
+"expense": 0.16,
+"aum": 25.0,
+"traded": 0.03,
+"tracking": 0.47
+},
+{
+"symbol": "ITBETA",
+"name": "UTI Nifty IT ETF",
+"expense": 0.18,
+"aum": 6.0,
+"traded": 0.02,
+"tracking": 0.1
+}
+],
+"nifty-50": [
+{
+"symbol": "SBINIFTY50",
+"name": "SBI-ETF NIFTY 50",
+"expense": 0.04,
+"aum": 234452.0,
+"traded": 28.49,
+"tracking": 0.02
+},
+{
+"symbol": "NIFTYBETA",
+"name": "UTI Nifty 50 ETF",
+"expense": 0.04,
+"aum": 80936.0,
+"traded": 0.74,
+"tracking": 0.02
+},
+{
+"symbol": "NIFTYBEES",
+"name": "Nippon India ETF Nifty 50 BeES",
+"expense": 0.03,
+"aum": 75716.0,
+"traded": 161.28,
+"tracking": 0.02
+},
+{
+"symbol": "NIFTYIETF",
+"name": "ICICI Prudential Nifty 50 ETF",
+"expense": 0.02,
+"aum": 51008.0,
+"traded": 18.34,
+"tracking": 0.02
+},
+{
+"symbol": "NIFTYETF",
+"name": "MIRAE ASSET NIFTY 50 ETF (NIFTYETF)",
+"expense": 0.04,
+"aum": 6097.0,
+"traded": 2.2,
+"tracking": 0.02
+},
+{
+"symbol": "HDFCNIFTY",
+"name": "HDFC Nifty 50 ETF",
+"expense": 0.04,
+"aum": 5665.0,
+"traded": 16.95,
+"tracking": 0.02
+},
+{
+"symbol": "BSLNIFTY",
+"name": "Aditya Birla Sun Life Nifty 50 ETF",
+"expense": 0.04,
+"aum": 3733.0,
+"traded": 3.32,
+"tracking": 0.05
+},
+{
+"symbol": "NIFTY1",
+"name": "Kotak Nifty 50 ETF",
+"expense": 0.02,
+"aum": 3577.0,
+"traded": 1.55,
+"tracking": 0.03
+},
+{
+"symbol": "NIFTYAXIS",
+"name": "Axis Nifty 50 ETF",
+"expense": 0.03,
+"aum": 1322.0,
+"traded": 0.36,
+"tracking": 0.03
+},
+{
+"symbol": "LICNETFN50",
+"name": "LIC MF Exchange Traded Fund- Nifty 50",
+"expense": 0.07,
+"aum": 942.0,
+"traded": 0.01,
+"tracking": 0.08
+},
+{
+"symbol": "NETF",
+"name": "Tata Nifty 50 Exchange Traded Fund",
+"expense": 0.07,
+"aum": 705.0,
+"traded": 0.04,
+"tracking": 0.11
+},
+{
+"symbol": "NIFTYADD",
+"name": "DSP Nifty 50 ETF",
+"expense": 0.06,
+"aum": 438.0,
+"traded": 26.49,
+"tracking": 0.05
+},
+{
+"symbol": "MONIFTY",
+"name": "Motilal Oswal MOSt Shares M50 ETF",
+"expense": 0.05,
+"aum": 104.0,
+"traded": 0.06,
+"tracking": 0.04
+},
+{
+"symbol": "IVZINNIFTY",
+"name": "Invesco India Nifty ETF",
+"expense": 0.09,
+"aum": 100.0,
+"traded": 3.58,
+"tracking": 0.04
+},
+{
+"symbol": "NIFTYJBLK",
+"name": "JioBlackRock Nifty 50 ETF",
+"expense": 0.05,
+"aum": 91.0,
+"traded": 0.39,
+"tracking": 0.01
+},
+{
+"symbol": "NIFTYCASE",
+"name": "Zerodha Nifty 50 ETF",
+"expense": 0.04,
+"aum": 75.0,
+"traded": 0.54,
+"tracking": 0.13
+},
+{
+"symbol": "QNIFTY",
+"name": "Quantum Nifty 50 ETF",
+"expense": 0.05,
+"aum": 74.0,
+"traded": 0.02,
+"tracking": 0.05
+},
+{
+"symbol": "NIFTYBETF",
+"name": "Bajaj Finserv Nifty 50 ETF",
+"expense": 0.07,
+"aum": 73.0,
+"traded": 0.05,
+"tracking": 0.04
+},
+{
+"symbol": "GROWWNIFTY",
+"name": "Groww Nifty 50 ETF",
+"expense": 0.16,
+"aum": 48.0,
+"traded": 0.95,
+"tracking": 0.06
+},
+{
+"symbol": "IDFNIFTYET",
+"name": "Bandhan Nifty 50 ETF",
+"expense": 0.07,
+"aum": 24.0,
+"traded": 0.02,
+"tracking": 0.03
+},
+{
+"symbol": "AONENIFTY",
+"name": "Angel One Nifty 50 ETF",
+"expense": 0.08,
+"aum": 21.0,
+"traded": 0.1,
+"tracking": 0.04
+},
+{
+"symbol": "ENIFTY",
+"name": "Edelweiss Nifty 50 ETF",
+"expense": 0.05,
+"aum": 17.0,
+"traded": 0.01,
+"tracking": 0.11
+}
+],
+"nifty-psu-bank": [
+{
+"symbol": "PSUBNKBEES",
+"name": "Nippon India ETF PSU Bank BeES",
+"expense": 0.42,
+"aum": 4511.0,
+"traded": 30.64,
+"tracking": 0.08
+},
+{
+"symbol": "PSUBANK",
+"name": "Kotak Nifty PSU Bank ETF",
+"expense": 0.42,
+"aum": 2783.0,
+"traded": 2.37,
+"tracking": 0.08
+},
+{
+"symbol": "PSUBANKADD",
+"name": "DSP Nifty PSU Bank ETF",
+"expense": 0.13,
+"aum": 1735.0,
+"traded": 5.87,
+"tracking": 0.06
+},
+{
+"symbol": "PSUBNKIETF",
+"name": "ICICI Prudential Nifty PSU Bank ETF",
+"expense": 0.34,
+"aum": 93.0,
+"traded": 1.6,
+"tracking": 0.08
+},
+{
+"symbol": "HDFCPSUBK",
+"name": "HDFC Nifty PSU Bank ETF",
+"expense": 0.22,
+"aum": 55.0,
+"traded": 0.85,
+"tracking": 0.07
+},
+{
+"symbol": "BANKPSU",
+"name": "Mirae Asset Nifty PSU Bank ETF",
+"expense": 0.17,
+"aum": 52.0,
+"traded": 0.75,
+"tracking": 0.08
+},
+{
+"symbol": "GROWWPSUBK",
+"name": "Groww Nifty PSU Bank ETF",
+"expense": 0.4,
+"aum": 7.0,
+"traded": 0.16,
+"tracking": 0.32
+},
+{
+"symbol": "MOPSUBANK",
+"name": "Motilal Oswal Nifty PSU Bank ETF",
+"expense": 0.35,
+"aum": 5.0,
+"traded": 0.01,
+"tracking": null
+}
+],
+"nifty-cpse": [
+{
+"symbol": "CPSEETF",
+"name": "CPSE ETF",
+"expense": 0.06,
+"aum": 19040.0,
+"traded": 5.37,
+"tracking": 0.04
+}
+],
+"nifty-bank": [
+{
+"symbol": "BANKBEES",
+"name": "Nippon India ETF Bank BeES",
+"expense": 0.16,
+"aum": 9123.0,
+"traded": 44.99,
+"tracking": 0.03
+},
+{
+"symbol": "BANKNIFTY1",
+"name": "Kotak Nifty Bank ETF",
+"expense": 0.13,
+"aum": 4975.0,
+"traded": 3.07,
+"tracking": 0.04
+},
+{
+"symbol": "SBIBANKNIF",
+"name": "SBI-ETF Nifty Bank",
+"expense": 0.17,
+"aum": 4061.0,
+"traded": 1.84,
+"tracking": 0.03
+},
+{
+"symbol": "BANKBETA",
+"name": "UTI Nifty Bank ETF",
+"expense": 0.15,
+"aum": 3305.0,
+"traded": 1.31,
+"tracking": 0.04
+},
+{
+"symbol": "BANKIETF",
+"name": "ICICI Prudential Nifty Bank ETF",
+"expense": 0.13,
+"aum": 2839.0,
+"traded": 1.71,
+"tracking": 0.03
+},
+{
+"symbol": "ABSLBANETF",
+"name": "Aditya Birla Sun Life Nifty Bank ETF",
+"expense": 0.12,
+"aum": 2464.0,
+"traded": 0.89,
+"tracking": 0.03
+},
+{
+"symbol": "HDFCNIFBAN",
+"name": "HDFC Nifty Banking ETF",
+"expense": 0.14,
+"aum": 2387.0,
+"traded": 1.11,
+"tracking": 0.03
+},
+{
+"symbol": "BANKBETF",
+"name": "Bajaj Finserv Nifty Bank ETF",
+"expense": 0.12,
+"aum": 491.0,
+"traded": 0.18,
+"tracking": 0.04
+},
+{
+"symbol": "BANKADD",
+"name": "DSP Nifty Bank ETF",
+"expense": 0.13,
+"aum": 448.0,
+"traded": 0.01,
+"tracking": 0.05
+},
+{
+"symbol": "BANKETF",
+"name": "Mirae Asset Nifty Bank ETF",
+"expense": 0.09,
+"aum": 370.0,
+"traded": 0.85,
+"tracking": 0.03
+},
+{
+"symbol": "BNKETFAXIS",
+"name": "Axis Nifty Bank ETF",
+"expense": 0.25,
+"aum": 334.0,
+"traded": 0.01,
+"tracking": 0.04
+},
+{
+"symbol": "IVZBANKNF",
+"name": "Invesco India Nifty Bank ETF",
+"expense": 0.11,
+"aum": 5.0,
+"traded": 0.0,
+"tracking": null
+},
+{
+"symbol": "BBNPNBETF",
+"name": "Baroda BNP Paribas Nifty Bank ETF",
+"expense": 0.32,
+"aum": 4.0,
+"traded": 0.01,
+"tracking": 0.11
+},
+{
+"symbol": "EBANKNIFTY",
+"name": "Edelweiss Nifty Bank ETF",
+"expense": 0.23,
+"aum": 3.0,
+"traded": 0.0,
+"tracking": 0.12
+}
+],
+"nifty-private-bank": [
+{
+"symbol": "PVTBANIETF",
+"name": "ICICI Prudential Nifty Private Bank ETF",
+"expense": 0.13,
+"aum": 5728.0,
+"traded": 5.04,
+"tracking": 0.02
+},
+{
+"symbol": "SBIPVTBNK",
+"name": "SBI Nifty Private Bank ETF",
+"expense": 0.13,
+"aum": 2197.0,
+"traded": 1.47,
+"tracking": 0.02
+},
+{
+"symbol": "PVTBANKADD",
+"name": "DSP Nifty Private Bank ETF",
+"expense": 0.13,
+"aum": 857.0,
+"traded": 0.11,
+"tracking": 0.03
+},
+{
+"symbol": "HDFCPVTBAN",
+"name": "HDFC NIFTY Private Bank ETF",
+"expense": 0.13,
+"aum": 564.0,
+"traded": 0.11,
+"tracking": 0.02
+},
+{
+"symbol": "PVTBANK",
+"name": "Kotak Nifty Private Bank ETF",
+"expense": 0.1,
+"aum": 120.0,
+"traded": 0.02,
+"tracking": 0.03
+},
+{
+"symbol": "NPBET",
+"name": "Tata Nifty Private Bank Exchange Traded Fund",
+"expense": 0.12,
+"aum": 26.0,
+"traded": 0.0,
+"tracking": 0.15
+},
+{
+"symbol": "PVTBKGROWW",
+"name": "Groww Nifty Private Bank ETF",
+"expense": 0.25,
+"aum": 7.0,
+"traded": 0.09,
+"tracking": 0.21
+},
+{
+"symbol": "MOPVTBANK",
+"name": "Motilal Oswal Nifty Private Bank ETF",
+"expense": 0.35,
+"aum": 6.0,
+"traded": 0.01,
+"tracking": null
+}
+],
+"bse-bharat-22": [
+{
+"symbol": "ICICIB22",
+"name": "BHARAT 22 ETF - ICICI Prudential AMC",
+"expense": 0.06,
+"aum": 10330.0,
+"traded": 7.91,
+"tracking": 0.15
 }
 ],
 "nifty-pharma": [
 {
 "symbol": "PHARMABEES",
 "name": "Nippon India Nifty Pharma ETF",
-"expense": 0.23,
-"aum": 1756,
-"traded": 9.74,
-"tracking": 0.02,
-"note": null
+"expense": 0.18,
+"aum": 1873.0,
+"traded": 20.82,
+"tracking": 0.02
 },
 {
 "symbol": "PHARMAIETF",
 "name": "ICICI Prudential Nifty Pharma ETF",
-"expense": 0.25,
-"aum": 6,
-"traded": 0.35,
-"tracking": null,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-healthcare": [
-{
-"symbol": "HEALTHIETF",
-"name": "ICICI Prudential Nifty Healthcare ETF",
-"expense": 0.18,
-"aum": 240,
-"traded": 1.45,
-"tracking": 0.02,
-"note": null
-},
-{
-"symbol": "HEALTHY",
-"name": "Aditya Birla SL Nifty Healthcare ETF",
-"expense": 0.22,
-"aum": 80,
-"traded": 0.45,
-"tracking": 0.02,
-"note": "Thin market – use limit orders"
-}
-],
-"bse-hospitals": [
-{
-"symbol": "GROWWHOSPI",
-"name": "Groww BSE Hospitals ETF",
-"expense": 0.55,
-"aum": 184,
-"traded": 0.82,
-"tracking": 0.11,
-"note": null
-}
-],
-"bse-healthcare": [
-{
-"symbol": "MOHEALTH",
-"name": "Motilal Oswal BSE Healthcare ETF",
-"expense": 0.36,
-"aum": 44,
-"traded": 0.3,
-"tracking": 0.08,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty500-healthcare": [
-{
-"symbol": "HEALTHCARE",
-"name": "Mirae Asset Nifty 500 Healthcare ETF",
-"expense": 0.35,
-"aum": 15,
-"traded": 0.08,
-"tracking": 0.18,
-"note": "Very thin market – trades rarely, use limit orders"
-}
-],
-"nifty-auto": [
-{
-"symbol": "AUTOBEES",
-"name": "Nippon India Nifty Auto ETF",
-"expense": 0.24,
-"aum": 456,
-"traded": 6.26,
-"tracking": 0.05,
-"note": null
-},
-{
-"symbol": "AUTOIETF",
-"name": "ICICI Prudential Nifty Auto ETF",
-"expense": 0.22,
-"aum": 225,
-"traded": 2.23,
-"tracking": 0.06,
-"note": null
-}
-],
-"nifty-ev-new-age-automotive": [
-{
-"symbol": "EVINDIA",
-"name": "Mirae Asset Nifty EV & New Age Automotive ETF",
-"expense": 0.5,
-"aum": 157,
-"traded": 0.52,
-"tracking": 0.05,
-"note": null
-},
-{
-"symbol": "GROWWEV",
-"name": "Groww Nifty EV & New Age Automotive ETF",
-"expense": 0.67,
-"aum": 269,
-"traded": 1.07,
-"tracking": 0.08,
-"note": null
-},
-{
-"symbol": "EVIETF",
-"name": "ICICI Pru Nifty EV & New Age Automotive ETF",
-"expense": 0.5,
-"aum": 74,
-"traded": 0.2,
-"tracking": 0.08,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-fmcg": [
-{
-"symbol": "FMCGIETF",
-"name": "ICICI Prudential Nifty FMCG ETF",
-"expense": 0.21,
-"aum": 769,
-"traded": 4.27,
-"tracking": 0.06,
-"note": null
-},
-{
-"symbol": "FMCGADD",
-"name": "DSP Nifty FMCG ETF",
-"expense": 0.49,
-"aum": 6,
-"traded": 0.12,
-"tracking": 0.1,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-india-consumption": [
-{
-"symbol": "CONSUMBEES",
-"name": "Nippon India ETF Nifty India Consumption",
-"expense": 0.33,
-"aum": 191,
-"traded": 1.25,
-"tracking": 0.03,
-"note": null
-},
-{
-"symbol": "CONS",
-"name": "Kotak Nifty India Consumption ETF",
-"expense": 0.13,
-"aum": 31,
-"traded": 0.32,
-"tracking": 0.06,
-"note": "Thin market – use limit orders"
-},
-{
-"symbol": "SBICONS",
-"name": "SBI Nifty Consumption ETF",
-"expense": 0.32,
-"aum": 20,
-"traded": 0.12,
-"tracking": 0.03,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-india-new-age-consumption": [
-{
-"symbol": "CONSUMER",
-"name": "Mirae Asset Nifty India New Age Consumption ETF",
-"expense": 0.46,
-"aum": 53,
-"traded": 0.46,
-"tracking": 0.03,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-india-tourism": [
-{
-"symbol": "MOTOUR",
-"name": "Motilal Oswal Nifty India Tourism ETF",
-"expense": 1.04,
-"aum": 17,
-"traded": 1.45,
-"tracking": 0.04,
-"note": "Thin market – use limit orders"
+"expense": 0.17,
+"aum": 7.0,
+"traded": 0.83,
+"tracking": null
 }
 ],
 "nifty-metal": [
 {
 "symbol": "METALIETF",
 "name": "ICICI Prudential Nifty Metal ETF",
-"expense": 0.51,
-"aum": 903,
-"traded": 6.07,
-"tracking": 0.34,
-"note": null
+"expense": 0.34,
+"aum": 910.0,
+"traded": 7.27,
+"tracking": 0.34
 },
 {
 "symbol": "METAL",
 "name": "Mirae Asset Nifty Metal ETF",
-"expense": 0.53,
-"aum": 510,
-"traded": 1.54,
-"tracking": 0.12,
-"note": null
+"expense": 0.31,
+"aum": 512.0,
+"traded": 1.36,
+"tracking": 0.12
+},
+{
+"symbol": "HDFCNIMEG",
+"name": "HDFC Nifty Metal ETF",
+"expense": 0.3,
+"aum": 112.0,
+"traded": 0.58,
+"tracking": 0.14
 },
 {
 "symbol": "GROWWMETAL",
 "name": "Groww Nifty Metal ETF",
-"expense": 0.59,
-"aum": 37,
-"traded": 0.33,
-"tracking": 0.29,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-energy": [
-{
-"symbol": "ENERGY",
-"name": "Mirae Asset Nifty Energy ETF",
-"expense": 0.48,
-"aum": 267,
-"traded": 1.24,
-"tracking": 0.1,
-"note": null
-},
-{
-"symbol": "MOENERGY",
-"name": "Motilal Oswal Nifty Energy ETF",
-"expense": 0.78,
-"aum": 57,
+"expense": 0.4,
+"aum": 38.0,
 "traded": 0.21,
-"tracking": 0.05,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-oil-gas": [
-{
-"symbol": "OILIETF",
-"name": "ICICI Prudential Nifty Oil & Gas ETF",
-"expense": 0.42,
-"aum": 272,
-"traded": 0.93,
-"tracking": 0.04,
-"note": null
-}
-],
-"bse-power": [
-{
-"symbol": "GROWWPOWER",
-"name": "Groww BSE Power ETF",
-"expense": 0.48,
-"aum": 288,
-"traded": 1.73,
-"tracking": 0.05,
-"note": null
-}
-],
-"nifty-infrastructure": [
-{
-"symbol": "INFRAIETF",
-"name": "ICICI Prudential Nifty Infrastructure ETF",
-"expense": 0.52,
-"aum": 246,
-"traded": 3.68,
-"tracking": 0.03,
-"note": null
+"tracking": 0.29
 },
 {
-"symbol": "INFRABEES",
-"name": "Nippon India ETF Infra BeES",
-"expense": 0.54,
-"aum": 181,
-"traded": 0.78,
-"tracking": 0.05,
-"note": null
-}
-],
-"nifty-india-infra-logistics": [
-{
-"symbol": "INFRA",
-"name": "Mirae Asset Nifty India Infra & Logistics ETF",
-"expense": 0.37,
-"aum": 10,
-"traded": 0.17,
-"tracking": 0.1,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-india-infrastructure-logistics": [
-{
-"symbol": "INFRA",
-"name": "Mirae Asset Nifty India Infra & Logistics ETF",
-"expense": 0.37,
-"aum": 10,
-"traded": 0.17,
-"tracking": 0.1,
-"note": "Thin market – use limit orders"
-}
-],
-"bse-india-infrastructure": [
-{
-"symbol": "MOINFRA",
-"name": "Motilal Oswal BSE India Infrastructure ETF",
-"expense": 0.65,
-"aum": 3,
-"traded": 0.03,
-"tracking": 0.06,
-"note": "Very thin market – trades rarely, use limit orders"
-}
-],
-"nifty-india-manufacturing": [
-{
-"symbol": "MAKEINDIA",
-"name": "Mirae Asset Nifty India Manufacturing ETF",
-"expense": 0.52,
-"aum": 243,
-"traded": 0.47,
-"tracking": 0.07,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-realty": [
-{
-"symbol": "MOREALTY",
-"name": "Motilal Oswal Nifty Realty ETF",
-"expense": 0.89,
-"aum": 238,
-"traded": 7.43,
-"tracking": 0.05,
-"note": null
+"symbol": "EMETAL",
+"name": "Edelweiss Nifty Metal ETF",
+"expense": 0.3,
+"aum": 6.0,
+"traded": 0.0,
+"tracking": null
 },
 {
-"symbol": "GROWWRLTY",
-"name": "Groww Nifty Realty ETF",
-"expense": 0.48,
-"aum": 25,
-"traded": 0.46,
-"tracking": 0.08,
-"note": "Thin market – use limit orders"
-}
-],
-"nifty-cement": [
-{
-"symbol": "CEMNTGROWW",
-"name": "Groww Nifty Cements ETF",
-"expense": 1.12,
-"aum": 9,
-"traded": 0.1,
-"tracking": 0.27,
-"note": "Very thin market – trades rarely, use limit orders"
-}
-],
-"nifty-chemicals": [
-{
-"symbol": "CHEMICAL",
-"name": "Kotak Nifty Chemicals ETF",
-"expense": 0.27,
-"aum": 99,
-"traded": 1.04,
-"tracking": 0.07,
-"note": "Thin market – use limit orders"
+"symbol": "MOMETAL",
+"name": "Motilal Oswal Nifty Metal ETF",
+"expense": 0.35,
+"aum": 1.0,
+"traded": 0.02,
+"tracking": 0.05
 }
 ],
 "nifty-india-defence": [
 {
 "symbol": "MODEFENCE",
 "name": "Motilal Oswal Nifty India Defence ETF",
-"expense": 0.6,
-"aum": 1211,
-"traded": 13.48,
-"tracking": 0.06,
-"note": null
+"expense": 0.35,
+"aum": 1315.0,
+"traded": 18.55,
+"tracking": 0.06
 },
 {
 "symbol": "GROWWDEFNC",
 "name": "Groww Nifty India Defence ETF",
-"expense": 0.64,
-"aum": 338,
-"traded": 2.3,
-"tracking": 0.06,
-"note": null
+"expense": 0.5,
+"aum": 371.0,
+"traded": 1.5,
+"tracking": 0.06
 }
 ],
-"bse-india-defence": [
+"nifty-fmcg": [
 {
-"symbol": "DEFENCE",
-"name": "Mirae Asset BSE India Defence ETF",
-"expense": 0.64,
-"aum": 179,
-"traded": 1.16,
-"tracking": 0.18,
-"note": null
-}
-],
-"nifty-cpse": [
-{
-"symbol": "CPSEETF",
-"name": "CPSE ETF (Nippon)",
-"expense": 0.08,
-"aum": 18128,
-"traded": 5.16,
-"tracking": 0.04,
-"note": null
-}
-],
-"bse-bharat-22": [
-{
-"symbol": "ICICIB22",
-"name": "Bharat 22 ETF (ICICI Pru)",
-"expense": 0.07,
-"aum": 9421,
-"traded": 3.77,
-"tracking": 0.15,
-"note": null
-}
-],
-"nifty-pse": [
-{
-"symbol": "ABSLPSE",
-"name": "Aditya Birla SL Nifty PSE ETF",
-"expense": 0.23,
-"aum": 22,
-"traded": 0.18,
-"tracking": 0.04,
-"note": "Thin market – use limit orders"
+"symbol": "FMCGIETF",
+"name": "ICICI Prudential Nifty FMCG ETF",
+"expense": 0.17,
+"aum": 799.0,
+"traded": 4.73,
+"tracking": 0.06
 },
 {
-"symbol": "GROWWPSE",
-"name": "Groww Nifty PSE ETF",
-"expense": 0.56,
-"aum": 17,
-"traded": 0.18,
-"tracking": 0.19,
-"note": "Thin market – use limit orders"
+"symbol": "FMCGADD",
+"name": "DSP Nifty FMCG ETF",
+"expense": 0.15,
+"aum": 7.0,
+"traded": 0.05,
+"tracking": 0.1
+}
+],
+"bse-top-10-banks": [
+{
+"symbol": "BANK10ADD",
+"name": "DSP BSE Top 10 Banks ETF",
+"expense": 0.13,
+"aum": 546.0,
+"traded": 3.37,
+"tracking": 0.12
+},
+{
+"symbol": "ABSL10BANK",
+"name": "Aditya Birla Sun Life BSE Top 10 Banks ETF",
+"expense": 0.12,
+"aum": 491.0,
+"traded": 0.05,
+"tracking": 0.05
+},
+{
+"symbol": "BANK10BETF",
+"name": "Units of Bajaj Finserv BSE Top 10 Banks ETF",
+"expense": 0.13,
+"aum": 246.0,
+"traded": 0.01,
+"tracking": 0.05
+},
+{
+"symbol": "MOBANK10",
+"name": "Motilal Oswal BSE Top 10 Banks ETF",
+"expense": 0.1,
+"aum": 123.0,
+"traded": 0.01,
+"tracking": 0.05
+},
+{
+"symbol": "BANKCASE",
+"name": "Zerodha BSE Top 10 Banks ETF",
+"expense": 0.1,
+"aum": 6.0,
+"traded": 0.01,
+"tracking": null
+}
+],
+"nifty-capital-markets": [
+{
+"symbol": "MOCAPITAL",
+"name": "Motilal Oswal Nifty Capital Market ETF",
+"expense": 0.45,
+"aum": 456.0,
+"traded": 15.28,
+"tracking": 0.04
+},
+{
+"symbol": "GROWWCAPM",
+"name": "Groww Nifty Capital Markets ETF",
+"expense": 0.4,
+"aum": 63.0,
+"traded": 0.97,
+"tracking": 0.06
 }
 ],
 "nifty-india-railways-psu": [
 {
 "symbol": "GROWWRAIL",
 "name": "Groww Nifty India Railways PSU ETF",
-"expense": 0.54,
-"aum": 171,
-"traded": 3.14,
-"tracking": 0.09,
-"note": null
+"expense": 0.45,
+"aum": 190.0,
+"traded": 1.75,
+"tracking": 0.04
+}
+],
+"bse-power": [
+{
+"symbol": "GROWWPOWER",
+"name": "Groww BSE Power ETF",
+"expense": 0.4,
+"aum": 297.0,
+"traded": 0.98,
+"tracking": 0.05
+},
+{
+"symbol": "POWERIETF",
+"name": "ICICI Prudential BSE Power ETF",
+"expense": 0.25,
+"aum": 9.0,
+"traded": 0.09,
+"tracking": null
+}
+],
+"bse-hospitals": [
+{
+"symbol": "GROWWHOSPI",
+"name": "Groww BSE Hospitals ETF",
+"expense": 0.45,
+"aum": 215.0,
+"traded": 4.14,
+"tracking": 0.11
+}
+],
+"nifty-oil-gas": [
+{
+"symbol": "OILIETF",
+"name": "ICICI Prudential Nifty Oil & Gas ETF",
+"expense": 0.34,
+"aum": 281.0,
+"traded": 1.48,
+"tracking": 0.04
+},
+{
+"symbol": "MOOILGAS",
+"name": "Motilal Oswal Nifty Oil & Gas ETF",
+"expense": 0.35,
+"aum": 1.0,
+"traded": 0.03,
+"tracking": 0.03
+}
+],
+"nifty-ev-new-age-automotive": [
+{
+"symbol": "GROWWEV",
+"name": "Groww Nifty EV & New Age Automotive ETF",
+"expense": 0.52,
+"aum": 298.0,
+"traded": 0.45,
+"tracking": 0.08
+},
+{
+"symbol": "EVINDIA",
+"name": "Mirae Asset Nifty EV and New Age Automotive ETF",
+"expense": 0.35,
+"aum": 172.0,
+"traded": 0.52,
+"tracking": 0.05
+},
+{
+"symbol": "EVIETF",
+"name": "Icici Prudential Nifty Ev & New Age Automotive Etf",
+"expense": 0.38,
+"aum": 82.0,
+"traded": 0.32,
+"tracking": 0.08
+}
+],
+"nifty-realty": [
+{
+"symbol": "MOREALTY",
+"name": "Motilal Oswal Nifty Realty ETF",
+"expense": 0.35,
+"aum": 263.0,
+"traded": 4.26,
+"tracking": 0.05
+},
+{
+"symbol": "GROWWRLTY",
+"name": "Groww Nifty Realty ETF",
+"expense": 0.4,
+"aum": 30.0,
+"traded": 0.11,
+"tracking": 0.08
+}
+],
+"nifty-fin-services-ex-bank": [
+{
+"symbol": "FINIETF",
+"name": "ICICI Prudential Nifty Financial Services Ex-Bank ETF",
+"expense": 0.17,
+"aum": 210.0,
+"traded": 0.94,
+"tracking": 0.03
+}
+],
+"nifty-auto": [
+{
+"symbol": "AUTOBEES",
+"name": "Nippon India Nifty Auto ETF",
+"expense": 0.19,
+"aum": 489.0,
+"traded": 3.5,
+"tracking": 0.05
+},
+{
+"symbol": "AUTOIETF",
+"name": "ICICI Prudential Nifty Auto ETF",
+"expense": 0.17,
+"aum": 228.0,
+"traded": 0.72,
+"tracking": 0.06
+}
+],
+"bse-psu-bank": [
+{
+"symbol": "SBIPSUBNK",
+"name": "SBI BSE PSU Bank ETF",
+"expense": 0.35,
+"aum": 126.0,
+"traded": 0.18,
+"tracking": 0.09
+}
+],
+"nifty-chemicals": [
+{
+"symbol": "CHEMICAL",
+"name": "Kotak Nifty Chemicals ETF",
+"expense": 0.21,
+"aum": 103.0,
+"traded": 0.81,
+"tracking": 0.07
+},
+{
+"symbol": "GROWWCHEM",
+"name": "Groww Nifty Chemicals ETF",
+"expense": 0.4,
+"aum": 11.0,
+"traded": 0.16,
+"tracking": 0.15
+}
+],
+"nifty-infrastructure": [
+{
+"symbol": "INFRAIETF",
+"name": "ICICI Prudential Nifty Infrastructure ETF",
+"expense": 0.42,
+"aum": 262.0,
+"traded": 1.7,
+"tracking": 0.03
+},
+{
+"symbol": "INFRABEES",
+"name": "Nippon India ETF Infra BeES",
+"expense": 0.43,
+"aum": 195.0,
+"traded": 0.93,
+"tracking": 0.05
+}
+],
+"nifty-healthcare": [
+{
+"symbol": "HEALTHIETF",
+"name": "ICICI Prudential Nifty Healthcare ETF",
+"expense": 0.13,
+"aum": 254.0,
+"traded": 3.54,
+"tracking": 0.02
+},
+{
+"symbol": "HEALTHY",
+"name": "Aditya Birla Sun Life Nifty Healthcare ETF",
+"expense": 0.16,
+"aum": 75.0,
+"traded": 1.02,
+"tracking": 0.02
+},
+{
+"symbol": "HEALTHAXIS",
+"name": "Axis NIFTY Healthcare ETF",
+"expense": 0.33,
+"aum": 25.0,
+"traded": 0.09,
+"tracking": 0.02
+},
+{
+"symbol": "HEALTHADD",
+"name": "DSP Nifty Healthcare ETF",
+"expense": 0.17,
+"aum": 19.0,
+"traded": 0.35,
+"tracking": 0.02
+}
+],
+"nifty-financial-services": [
+{
+"symbol": "BFSI",
+"name": "Mirae Asset Nifty Financial Services ETF",
+"expense": 0.11,
+"aum": 424.0,
+"traded": 1.38,
+"tracking": 0.05
+}
+],
+"bse-india-defence": [
+{
+"symbol": "DEFENCE",
+"name": "Mirae Asset BSE India Defence ETF",
+"expense": 0.28,
+"aum": 204.0,
+"traded": 0.79,
+"tracking": 0.17
+},
+{
+"symbol": "SBIDEFETF",
+"name": "SBI BSE India Defence ETF",
+"expense": 0.3,
+"aum": 26.0,
+"traded": 12.52,
+"tracking": null
+}
+],
+"nifty-india-digital": [
+{
+"symbol": "TNIDETF",
+"name": "Tata Nifty India Digital Exchange Traded Fund",
+"expense": 0.34,
+"aum": 194.0,
+"traded": 0.32,
+"tracking": 0.5
+}
+],
+"nifty-energy": [
+{
+"symbol": "ENERGY",
+"name": "Mirae Asset Nifty Energy ETF",
+"expense": 0.29,
+"aum": 278.0,
+"traded": 0.6,
+"tracking": 0.1
+},
+{
+"symbol": "MOENERGY",
+"name": "Motilal Oswal Nifty Energy ETF",
+"expense": 0.45,
+"aum": 58.0,
+"traded": 0.29,
+"tracking": 0.05
+},
+{
+"symbol": "ENERGYAXIS",
+"name": "Axis Nifty Energy ETF",
+"expense": 0.25,
+"aum": 7.0,
+"traded": 0.01,
+"tracking": 0.13
+},
+{
+"symbol": "EENERGY",
+"name": "Edelweiss Nifty Energy ETF",
+"expense": 0.25,
+"aum": 7.0,
+"traded": 0.0,
+"tracking": null
+}
+],
+"nifty-india-consumption": [
+{
+"symbol": "CONSUMBEES",
+"name": "Nippon India ETF Consumption",
+"expense": 0.26,
+"aum": 233.0,
+"traded": 0.58,
+"tracking": 0.03
+},
+{
+"symbol": "CONSUMIETF",
+"name": "ICICI Prudential Nifty India Consumption ETF",
+"expense": 0.17,
+"aum": 56.0,
+"traded": 0.1,
+"tracking": 0.03
+},
+{
+"symbol": "CONS",
+"name": "Kotak Nifty India Consumption ETF",
+"expense": 0.08,
+"aum": 35.0,
+"traded": 0.02,
+"tracking": 0.06
+},
+{
+"symbol": "SBICONS",
+"name": "SBI Nifty Consumption ETF",
+"expense": 0.25,
+"aum": 22.0,
+"traded": 0.02,
+"tracking": 0.03
+}
+],
+"bse-insurance": [
+{
+"symbol": "INSUREIETF",
+"name": "ICICI Prudential BSE Insurance ETF",
+"expense": 0.35,
+"aum": 132.0,
+"traded": 2.2,
+"tracking": null
+},
+{
+"symbol": "INSURADD",
+"name": "DSP BSE Insurance ETF",
+"expense": 0.25,
+"aum": 48.0,
+"traded": 0.02,
+"tracking": null
 }
 ],
 "nifty-commodities": [
 {
 "symbol": "COMMOIETF",
 "name": "ICICI Prudential Nifty Commodities ETF",
+"expense": 0.26,
+"aum": 124.0,
+"traded": 0.2,
+"tracking": 0.14
+}
+],
+"nifty-india-manufacturing": [
+{
+"symbol": "MAKEINDIA",
+"name": "Mirae Asset Nifty India Manufacturing ETF",
+"expense": 0.36,
+"aum": 250.0,
+"traded": 0.32,
+"tracking": 0.06
+},
+{
+"symbol": "MANUFGBEES",
+"name": "Nippon India Nifty India Manufacturing ETF",
+"expense": 0.21,
+"aum": 16.0,
+"traded": 0.16,
+"tracking": 0.05
+},
+{
+"symbol": "MOMGF",
+"name": "Motilal Oswal Nifty India Manufacturing ETF",
+"expense": 0.45,
+"aum": 2.0,
+"traded": 0.01,
+"tracking": 0.12
+}
+],
+"nifty100-esg-sector-leaders": [
+{
+"symbol": "ESG",
+"name": "MIRAE NIFTY 100 ESG SECTOR ETF",
 "expense": 0.35,
-"aum": 119,
-"traded": 0.33,
-"tracking": 0.14,
-"note": "Thin market – use limit orders"
+"aum": 100.0,
+"traded": 0.0,
+"tracking": 0.06
+}
+],
+"nifty-india-new-age-consumption": [
+{
+"symbol": "CONSUMER",
+"name": "Mirae Asset Nifty India New Age Consumption ETF",
+"expense": 0.29,
+"aum": 62.0,
+"traded": 0.08,
+"tracking": 0.03
+}
+],
+"bse-midsmall-private-banks": [
+{
+"symbol": "MIDBANKADD",
+"name": "DSP BSE MidSmall Private Banks ETF",
+"expense": 0.17,
+"aum": 96.0,
+"traded": 0.08,
+"tracking": 0.05
+}
+],
+"nifty-india-internet": [
+{
+"symbol": "GROWWNET",
+"name": "Groww Nifty India Internet ETF",
+"expense": 0.35,
+"aum": 44.0,
+"traded": 0.71,
+"tracking": 0.05
+},
+{
+"symbol": "INTERNET",
+"name": "Mirae Asset Nifty India Internet ETF",
+"expense": 0.29,
+"aum": 40.0,
+"traded": 0.2,
+"tracking": 0.35
+}
+],
+"nifty-cement": [
+{
+"symbol": "CEMNTGROWW",
+"name": "Groww Nifty Cements ETF",
+"expense": 0.4,
+"aum": 10.0,
+"traded": 5.39,
+"tracking": 0.27
+}
+],
+"nifty-pse": [
+{
+"symbol": "ABSLPSE",
+"name": "Aditya Birla Sun Life Nifty PSE ETF",
+"expense": 0.17,
+"aum": 23.0,
+"traded": 0.12,
+"tracking": 0.04
+},
+{
+"symbol": "GROWWPSE",
+"name": "Groww Nifty PSE ETF",
+"expense": 0.45,
+"aum": 18.0,
+"traded": 0.02,
+"tracking": 0.19
+}
+],
+"nifty500-healthcare": [
+{
+"symbol": "HEALTHCARE",
+"name": "Mirae Asset Nifty 500 Healthcare ETF",
+"expense": 0.15,
+"aum": 16.0,
+"traded": 0.25,
+"tracking": 0.17
+}
+],
+"nifty-india-infra-logistics": [
+{
+"symbol": "INFRA",
+"name": "Mirae Asset Nifty India Infrastructure & Logistics ETF",
+"expense": 0.22,
+"aum": 11.0,
+"traded": 0.11,
+"tracking": 0.09
+}
+],
+"bse-healthcare": [
+{
+"symbol": "MOHEALTH",
+"name": "Motilal Oswal BSE Healthcare ETF",
+"expense": 0.21,
+"aum": 49.0,
+"traded": 1.65,
+"tracking": 0.08
+}
+],
+"nifty-reits-realty": [
+{
+"symbol": "MOREIT",
+"name": "Motilal Oswal Nifty REITs & Realty ETF",
+"expense": 0.35,
+"aum": 6.0,
+"traded": 0.04,
+"tracking": null
 }
 ],
 "nifty-mnc": [
 {
 "symbol": "MNC",
 "name": "Kotak Nifty MNC ETF",
-"expense": 0.4,
-"aum": 42,
-"traded": 0.09,
-"tracking": 0.08,
-"note": "Very thin market – trades rarely, use limit orders"
+"expense": 0.25,
+"aum": 46.0,
+"traded": 0.17,
+"tracking": 0.08
+},
+{
+"symbol": "MOMNC",
+"name": "Motilal Oswal Nifty MNC ETF",
+"expense": 0.45,
+"aum": 2.0,
+"traded": 0.01,
+"tracking": 0.28
 }
 ],
-"nifty-services-sector": [
+"bse-capital-markets-insurance": [
 {
-"symbol": "MOSERVICE",
-"name": "Motilal Oswal Nifty Services Sector ETF",
-"expense": 0.78,
-"aum": 6,
-"traded": 0.05,
-"tracking": 0.1,
-"note": "Very thin market – trades rarely, use limit orders"
+"symbol": "ECAPINSURE",
+"name": "Edelweiss BSE Capital Markets & Insurance ETF",
+"expense": 0.23,
+"aum": 15.0,
+"traded": 0.09,
+"tracking": 0.06
+}
+],
+"nifty-india-tourism": [
+{
+"symbol": "MOTOUR",
+"name": "Motilal Oswal Nifty India Tourism ETF",
+"expense": 0.45,
+"aum": 18.0,
+"traded": 0.12,
+"tracking": 0.04
+}
+],
+"bse-select-ipo": [
+{
+"symbol": "SELECTIPO",
+"name": "Mirae Asset BSE Select IPO ETF a scheme under Mirae Asset Mutual Fund",
+"expense": 0.31,
+"aum": 22.0,
+"traded": 0.11,
+"tracking": 0.08
+},
+{
+"symbol": "MOIPO",
+"name": "Motilal Oswal BSE Select IPO ETF",
+"expense": 0.45,
+"aum": 6.0,
+"traded": 0.04,
+"tracking": 0.11
 }
 ],
 "nifty-growth-sectors-15": [
 {
 "symbol": "HDFCGROWTH",
 "name": "HDFC NIFTY Growth Sectors 15 ETF",
-"expense": 0.32,
-"aum": 20,
-"traded": 0.39,
-"tracking": 0.05,
-"note": "Thin market – use limit orders"
+"expense": 0.25,
+"aum": 22.0,
+"traded": 0.1,
+"tracking": 0.05
 }
 ],
-"nifty100-esg-sector-leaders": [
+"bse-india-infrastructure": [
 {
-"symbol": "ESG",
-"name": "Mirae Asset Nifty 100 ESG Sector Leaders ETF",
+"symbol": "MOINFRA",
+"name": "Motilal Oswal BSE India Infrastructure ETF",
 "expense": 0.45,
-"aum": 92,
-"traded": 0.16,
-"tracking": 0.06,
-"note": "Thin market – use limit orders"
+"aum": 3.0,
+"traded": 0.0,
+"tracking": 0.06
 }
 ],
-"bse-select-ipo": [
+"nifty-services-sector": [
 {
-"symbol": "SELECTIPO",
-"name": "Mirae Asset BSE Select IPO ETF",
-"expense": 0.59,
-"aum": 21,
-"traded": 0.12,
-"tracking": 0.08,
-"note": "Thin market – use limit orders"
+"symbol": "MOSERVICE",
+"name": "Motilal Oswal Nifty Services Sector ETF",
+"expense": 0.45,
+"aum": 6.0,
+"traded": 0.02,
+"tracking": 0.1
 }
 ],
-"gold-domestic": [
+"nifty-financial-services-ex-bank": [
 {
-"symbol": "TATAGOLD",
-"name": "Tata Gold ETF",
-"expense": 0.39,
-"aum": 5921,
-"traded": 97.9,
-"tracking": 0.67,
-"note": null
-},
-{
-"symbol": "GOLDCASE",
-"name": "Zerodha Gold ETF",
-"expense": 0.35,
-"aum": 2494,
-"traded": 22.95,
-"tracking": 0.58,
-"note": null
-},
-{
-"symbol": "GOLDETF",
-"name": "Mirae Asset Gold ETF",
-"expense": 0.35,
-"aum": 3395,
-"traded": 18.39,
-"tracking": 0.58,
-"note": null
+"symbol": "FINIETF",
+"name": "ICICI Prudential Nifty Financial Services Ex-Bank ETF",
+"expense": 0.17,
+"aum": 210.0,
+"traded": 0.94,
+"tracking": 0.03
 }
 ],
-"silver-domestic": [
+"nifty-india-infrastructure-logistics": [
 {
-"symbol": "SILVERIETF",
-"name": "ICICI Prudential Silver ETF",
-"expense": 0.4,
-"aum": 11932,
-"traded": 106.98,
-"tracking": 0.53,
-"note": null
-},
-{
-"symbol": "SILVERCASE",
-"name": "Zerodha Silver ETF",
-"expense": 0.39,
-"aum": 971,
-"traded": 23.38,
-"tracking": 1.34,
-"note": null
-},
-{
-"symbol": "SILVER1",
-"name": "Kotak Silver ETF",
-"expense": 0.35,
-"aum": 3120,
-"traded": 17.55,
-"tracking": 0.6,
-"note": null
+"symbol": "INFRA",
+"name": "Mirae Asset Nifty India Infrastructure & Logistics ETF",
+"expense": 0.22,
+"aum": 11.0,
+"traded": 0.11,
+"tracking": 0.09
 }
 ]
 }

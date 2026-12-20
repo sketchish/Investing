@@ -45,10 +45,13 @@ and "Decision log" sections, then commit and push.
    Improving zone". Alerts are NOT limited to the watchlist (he said so).
 11. **Sector search** (3 Dec 2026): searchable list in a **right-side panel** (`#finder`), opened by 🔍 next to "ETFs"
    (moved there 5 Dec at his request) or by tapping the sector name; `/` opens it on laptop, grouped Your watchlist / Benchmark / Tracked daily / Monthly only, with ☆ in each row.
-12. **ETFs under each index chart** (3 Dec 2026): up to 3 ETFs (#1 pick first) with expense %, fund size, traded/day,
-   liquidity warning, TradingView and NSE links. Data = `site/etfs.json`, a snapshot of the Claude Sheet (as of 13 Nov
-   2026), keyed by index slug (Ex-Bank and Infra & Logistics also under their monthly-list names). Refresh it from the
-   Sheet when he updates the Sheet. Shown in a **right-side panel** opened by the
+12. **ETFs for each index** (3 Dec, reworked 21 Dec 2026): **all** ETFs that track the index, **no ranking rule** (his
+   request: he decides from fund size and cost). Sort buttons: Fund size (default) / Cost / Traded per day / Tracking error.
+   Each shows expense %, fund size, traded ₹Cr that day, tracking error, a "thin trading" warning under ₹0.5 Cr, links.
+   Data: `data/etf_facts.psv` = Groww ETF screener snapshot (20 Dec 2026, 352 ETFs, captured in his browser through
+   Groww's own fund-size / fund-house filters — Groww's feed needs a per-request checksum, so don't call it directly);
+   mapped to index slugs by NSE's "underlying" (data/nse_symbols.json) → `site/etfs.json` (54 indices, 192 ETFs).
+   All gold/silver ETFs go to Gold/Silver (domestic). The Claude Sheet still has the old top-3 list. Shown in a **right-side panel** opened by the
    "ETFs N" button at the top right of the chart header (his request, 4 Dec); tap outside / ✕ / Esc closes it.
 13. **Your own symbols** (5 Dec 2026): in 🔍 search, typing something not on the list offers "＋ Add" as NSE stock/ETF
    (Yahoo `SYM.NS`), BSE (`SYM.BO`) or, if it starts with Nifty/BSE, a Nifty index (niftyindices, name upper-cased).
@@ -157,6 +160,7 @@ Second chance if the OTR bottom was missed.
 - 3 Dec 2026 — drawing tools: lines + Fib, synced via gist, 🔔 alerts on horizontal lines/rays within 1%.
 - 5 Dec 2026 — drawings can be dragged / ends adjusted; trend line by press-and-drag; search moved to a right panel.
 - 5 Dec 2026 — add your own stocks / indices from search (synced, fetched by the evening update, alerts included).
+- 21 Dec 2026 — ETF panel lists ALL ETFs per index, no ranking rule, sortable (he spotted HDFCGOLD missing).
 - 3 Dec 2026 — up to 3 ETFs per index chart (from his ETF sheet); 4 Dec moved into a right-side panel (his idea).
 - 3 Dec 2026 — searchable sector list on the Chart tab (he noticed search was missing).
 - 3 Dec 2026 — watchlist with stars, synced phone+laptop; alerts unchanged (not limited to starred sectors).
